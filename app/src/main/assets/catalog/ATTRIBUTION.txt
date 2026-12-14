@@ -1,0 +1,15 @@
+RetroLAN ROM title lookup data
+Source: libretro contributors, libretro-database (upstream No-Intro,
+via libretro-dats), snapshot 78e7c2022fae3416dd02092ebe3c8b317f389998.
+https://github.com/libretro/libretro-database/tree/78e7c2022fae3416dd02092ebe3c8b317f389998/metadat/no-intro
+Modifications: extracted canonical titles, region, SHA-1 and file size for
+NES and GBA, then removed ambiguous rows and compressed as TSV.
+The adapted catalog files are distributed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+This notice applies to catalog data, not to the game cover images or ROMs.
+No cover images or commercial ROMs are included in the APK.
+
+GBA fallback indexes: generated using the same DAT plus the list of public
+thumbnail filenames (not the images) from the Libretro GBA thumbnail tree
+23b8665408e767fd3220bfb83fd5ad8dfe1a9aa1:
+https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/tree/23b8665408e767fd3220bfb83fd5ad8dfe1a9aa1/Named_Boxarts

@@ -1,0 +1,21 @@
+diff --git a/src/platform/libretro/libretro.c b/src/platform/libretro/libretro.c
+index db7f003..de2b049 100644
+--- a/src/platform/libretro/libretro.c
++++ b/src/platform/libretro/libretro.c
+@@ -514,6 +514,7 @@ void retro_init(void) {
+ 
+ void retro_deinit(void) {
+ 	free(outputBuffer);
++	outputBuffer = NULL;
+ 
+ 	if (audioSampleBuffer) {
+ 		free(audioSampleBuffer);
+@@ -1006,6 +1007,8 @@ void retro_unload_game(void) {
+ 	}
+ 	mCoreConfigDeinit(&core->config);
+ 	core->deinit(core);
++	core = NULL;
++	deferredSetup = false;
+ 	mappedMemoryFree(data, dataSize);
+ 	data = 0;
+ 	mappedMemoryFree(savedata, SIZE_CART_FLASH1M);

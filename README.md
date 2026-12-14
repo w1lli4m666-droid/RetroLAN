@@ -10,7 +10,7 @@ Play retro games on an Android TV box with your phone as a wireless controller. 
 
 ## Getting started
 
-This repository currently contains documentation and artwork. To try RetroLAN, ask the maintainer for a test build.
+Build the APK from this repository using the [build guide](docs/BUILDING.md).
 
 1. Install the APK on a box running **Android 4.4 (API 19) or later** with an **ARMv7 or x86** processor. Connect the box and phone to the same trusted home network.
 2. On the TV, select **Remote Control** in the top right and press OK. Scan the QR code with your phone and open the page in your browser. On iPhone, use Safari.
@@ -23,8 +23,20 @@ This repository currently contains documentation and artwork. To try RetroLAN, a
 - **Quick saves:** Each ROM has one quick-save slot, separate from in-game saves. A new quick save replaces the previous one.
 - **Rewind:** Hold the rewind button to watch recent gameplay run backward. Release it to resume at that point. The current session keeps up to about 10 seconds of history, depending on the game.
 
-## Testing and limits
+## Code layout
 
-The Windows test package runs an Android 4.4.2 x86 emulator. First-time setup needs Android SDK Command-line Tools and hardware virtualization. Extract the package, run `Start-RetroLAN.cmd` and keep its window open while playing. Emulator results do not predict performance on a physical ARMv7 box.
+- [`app/src/main/java/`](app/src/main/java/): Android TV UI, library, audio, save states and local server
+- [`app/src/main/assets/index.html`](app/src/main/assets/index.html): Phone controller and ROM upload page
+- [`app/src/main/cpp/`](app/src/main/cpp/): JNI bridge and the FCEUmm (NES) and mGBA (GBA) cores
+- [`scripts/`](scripts/): Android APK and native build scripts
+- [`tests/`](tests/): Host tests and original diagnostic ROM generators
+
+Build on Linux x86-64 with JDK 17, Android API 19, Build-Tools 35.0.0, NDK r25c, ECJ 3.40.0 and CMake 3.x. The guide lists the required paths.
+
+```bash
+RETROLAN_GBA=1 ./scripts/build-apk.sh
+```
+
+## Testing and limits
 
 Use only ROMs you have the right to play. No commercial ROMs or BIOS files are included. Pairing uses local HTTP. Do not expose the service to the internet.

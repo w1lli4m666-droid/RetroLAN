@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11151d">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws: wss: https://raw.githubusercontent.com https://cdn.jsdelivr.net; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title data-i="pageTitle">RetroLAN · TV gamepad</title>
+<style>
+:root{color-scheme:dark;--bg:#11151d;--panel:#1c222d;--line:#303845;--sub:#b5bfcb;--ink:#f6f8fb;--green:#adf4c2;--alert:#ffbc99;--round:17px;--left:max(16px,env(safe-area-inset-left));--right:max(16px,env(safe-area-inset-right))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:0;background:transparent;white-space:nowrap;border-radius:11px;min-height:42px;padding:0 14px;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.46}
+button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+button:active:not(:disabled){filter:brightness(.85)}
+button.solid{background:var(--green);color:#11241b;font-weight:750}
+button.outline{border:1px solid #414c5b;background:#242c38;font-size:14px}
+svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+p,h1,h2,h3{margin:0}
+p{font-size:14px;color:var(--sub)}
+h1{font-size:25px;letter-spacing:.2px} h2{font-size:18px} h3{font-size:16px}
+.wrap{width:100%;max-width:810px;margin:auto;padding-left:var(--left);padding-right:var(--right)}
+header{background:#151a23;border-bottom:1px solid #2a3341;padding-top:env(safe-area-inset-top);flex-shrink:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:11px;min-height:68px}
+.logo{display:inline-flex;gap:9px;align-items:center;font-size:20px;font-weight:850;letter-spacing:-.8px;color:#f5f7fa;line-height:1}
+.logo svg{width:28px;height:28px;color:var(--green);stroke:none;fill:currentColor}
+.logo b{color:var(--green)}
+.status{display:flex;align-items:center;gap:7px;color:var(--sub);font-size:13px;white-space:nowrap}
+.status:before{content:"";width:8px;height:8px;background:#8e9cb0;border-radius:50%}
+.status.ready:before{background:var(--green);box-shadow:0 0 0 3px #aef5c21c}
+.status.error:before{background:#fba883}
+.tabs{background:#0e1219;border:1px solid #2c3340;border-radius:12px;display:flex;padding:3px;gap:3px}
+.tabs button{color:#b4becc;font-size:14px;flex:1;min-height:37px;padding:0 17px}
+.tabs button[aria-pressed=true]{background:#303846;color:white;box-shadow:0 1px 2px #0005;font-weight:650;border-radius:9px}
+#full{border:1px solid var(--line);height:39px;width:41px;padding:0;min-height:39px}
+#connect{margin:13vh auto 0;max-width:440px}
+#connect p{margin:9px 0 19px}
+#startHelp{margin-top:12px;color:#c1f0cf;text-decoration:underline;font-size:14px}
+#pairForm{display:flex;gap:8px}
+#pairCode{min-width:0;flex:auto;border-radius:10px;background:var(--bg);border:1px solid #434c5b;padding:10px 12px;font-family:monospace;font-size:16px}
+#files{padding-top:21px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.box{border:1px solid var(--line);border-radius:var(--round);padding:19px;background:var(--panel)}
+.hero{background:linear-gradient(110deg,#23362f 10%,#1e2c2c 75%,#1b282b);border-color:#344a43;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.hero p{margin-top:3px;color:#c1d4ce;font-size:13px}
+.hero h1{font-size:20px}
+.hero .solid{min-height:46px}
+.libraryHeading{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 10px}
+.libraryHeading h2{display:flex;gap:9px;align-items:center}
+.count{display:inline-block;color:var(--sub);font-size:13px;background:#27313f;padding:1px 9px;font-weight:600;border-radius:7px;font-variant-numeric:tabular-nums}
+#refresh{color:var(--sub);font-size:13px;margin-right:-11px}
+#refresh svg{width:17px;height:17px}
+#games{padding:0 15px}
+.game{display:flex;gap:12px;align-items:center;padding:13px 0}
+.game+.game{border-top:1px solid var(--line)}
+.game .thumb{width:44px;height:56px;flex:none;display:grid;place-items:center;background:#2e3847;border-radius:6px;overflow:hidden;color:#afbbc9}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.game h3{flex:auto;word-break:break-word;font-weight:650;font-size:15px}
+.game .outline{padding:0 12px;font-size:13px;flex:none}
+.game .system{color:#9baaba;font-size:11px;font-weight:500;letter-spacing:1px;margin-top:4px;display:block}
+.empty{text-align:center;padding:25px 0}
+.empty svg{width:29px;height:29px;margin:0 auto 9px;color:#9fb2c2}
+.empty p{font-size:13px;margin:5px 0 0}
+#skinRow,#autoRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding:15px}
+#skinRow p,#autoRow p{font-size:13px;margin-top:3px}
+#skinRow button,#autoRow button{padding:0 12px;font-size:13px}
+#autoRow button[aria-pressed=true]{color:#bdf4ce;border-color:#4c795c;background:#24392e}
+#skinRow h3,#autoRow h3{display:flex;align-items:center;gap:7px}
+#skinRow h3 svg,#autoRow h3 svg{color:#b3bdcb}
+.tip{display:flex;gap:7px;align-items:flex-start;color:#9daab9;font-size:12px;margin:14px 3px 0;line-height:1.75}
+.tip svg{margin-top:3px;width:15px;height:15px}
+#note{background:#21382e;border:1px solid #3b594a;color:#c1f5d2;border-radius:12px;padding:13px 15px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:16px;overflow-wrap:anywhere;position:sticky;top:6px;z-index:2}
+#note.error{background:#412e29;border-color:#6f473a;color:#ffcab1}
+#note button{min-height:24px;font-size:12px;border:1px solid currentColor;padding:4px 10px}
+body.playing{overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.playing .top{max-width:none}
+#pad{display:flex;flex:auto;min-height:0;position:relative;padding:0 var(--right) env(safe-area-inset-bottom) var(--left);touch-action:none;overflow:hidden}
+#skin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.49;pointer-events:none}
+#pad:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(#a2c7da33 1px,transparent 1px);background-size:13px 13px}
+#rotate{display:none;z-index:1;align-self:center;text-align:center;margin:0 auto;padding:30px 8px}
+#rotate svg{color:var(--green);width:49px;height:49px;margin:0 auto 19px}
+#rotate p{margin:10px 0 14px}
+#deck{display:grid;grid-template-columns:37fr 25fr 38fr;align-items:center;justify-items:center;position:relative;flex:1;touch-action:none;min-width:0;z-index:1;--d:min(29vw,62vh,270px);--d:min(29vw,62dvh,270px);--k:min(14vw,33vh,132px);--k:min(14vw,33dvh,132px)}
+#deck *{touch-action:none}
+#deck .control{padding:0;min-height:0;position:relative;display:flex;margin:0}
+#deck[data-tools]{padding-top:44px}
+#stateTools{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;justify-content:center;gap:4px;max-width:62%;padding:2px;border-radius:10px;background:#121721dd;border:1px solid #ffffff22}
+#stateTools button{font-weight:650;font-size:13px;min-height:35px;padding:0 9px;border-radius:7px;background:#303848;color:#e4ebf5}
+#stateTools button:disabled{opacity:.5}
+#stateTools #rewind{gap:4px;touch-action:none;color:#d5f6e2;background:#334a42}
+#stateTools #rewind svg{width:13px;height:13px;stroke-width:2;pointer-events:none}
+#stateTools #rewind.held{background:#b6eecb;color:#163725;box-shadow:inset 0 1px 1px #fff5}
+#stateFeedback{position:absolute;z-index:5;left:50%;bottom:8px;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 24px);padding:5px 11px;background:#111a20f0;border:1px solid #517b63;color:#c7f4d7;border-radius:8px;font-size:13px;text-align:center;pointer-events:none}
+#rewindHint{position:absolute;z-index:5;left:50%;bottom:8px;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:5px 10px;background:#19342edf;border:1px solid #76b19b;color:#d9f9ed;border-radius:8px;font-size:12px;text-align:center;white-space:nowrap;pointer-events:none}
+#stateFeedback.error{border-color:#9f5c50;color:#ffccb9}
+#dpad{position:relative;width:var(--d);height:var(--d);isolation:isolate;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);filter:drop-shadow(0 6px 1px #070a0e) drop-shadow(0 0 3px #0b0d1170)}
+#dpad:before{content:"";position:absolute;inset:-4%;z-index:-1;border-radius:50%;border:1px solid #8ba3bf2b;box-shadow:0 1px 1px #fff1,inset 0 2px 10px #0005;background:#10172388}
+#dpad .control{background:#404c5f;color:#e1e9f1;border-radius:0;border:1px solid #ffffff19;box-shadow:inset 0 1px 0 #fff1}
+#dpad .control svg{width:43%;height:43%;stroke:none;fill:currentColor;position:absolute;pointer-events:none}
+#dpad #up{grid-area:1/2;border-radius:14px 14px 0 0;border-bottom:0}
+#dpad #down{grid-area:3/2;border-radius:0 0 14px 14px;border-top:0}
+#dpad #left{grid-area:2/1;border-radius:14px 0 0 14px;border-right:0}
+#dpad #right{grid-area:2/3;border-radius:0 14px 14px 0;border-left:0}
+#down svg{transform:rotate(180deg)}
+#left svg{transform:rotate(-90deg)}
+#right svg{transform:rotate(90deg)}
+#pivot{background:#404c5f;grid-area:2/2;position:relative;display:grid;place-items:center;z-index:2;pointer-events:none}
+#pivot:after{content:"";width:64%;height:64%;background:#303b4c;border-radius:50%;box-shadow:inset 0 2px 5px #0005,0 1px 0 #617184}
+#dpad .control.held{background:#aaf1bf;color:#14221a;box-shadow:0 0 15px #94f1b63b}
+#action{width:100%;display:flex;align-items:center;justify-content:center;gap:min(3vw,32px);position:relative}
+#action button{width:var(--k);height:var(--k);flex:none;border-radius:50%;font:bold calc(var(--k)*.39)/1 system-ui;color:#1a2024;background:#a4f4be;border:1px solid #bfffd2;box-shadow:0 6px #549172,0 8px 0 6px #080c13,0 1px 0 8px #364455,inset 0 3px #ffffff5e;transition:none}
+#action #a{top:calc(var(--k)*-.25)}
+#action #b{top:calc(var(--k)*.25);background:#ffe1a1;border-color:#ffeabd;box-shadow:0 6px #ac7b45,0 8px 0 6px #080c13,0 1px 0 8px #364455,inset 0 3px #ffffff5e}
+#action button.held,#action #b.held{transform:translateY(5px);box-shadow:0 1px 0 5px #080c13,0 1px 0 8px #8190a4;filter:brightness(1.12)}
+#mid{display:flex;flex-direction:column;align-items:center;gap:min(7vh,28px);width:100%}
+#systemName{font:bold clamp(14px,2.7vw,24px)/1 system-ui;letter-spacing:.16em;display:flex;align-items:center;gap:9px;color:#e4eaf3;text-shadow:0 1px 4px #10151c}
+#systemName:before,#systemName:after{content:"";display:block;height:3px;width:min(2.1vw,25px);background:var(--green);border-radius:2px}
+#smallKeys{display:flex;align-items:center;justify-content:center;width:100%;gap:min(1.2vw,13px)}
+#smallKeys button{flex-direction:column;width:min(47%,90px);height:clamp(45px,18vh,75px);font:bold clamp(10px,1.55vw,14px)/1 system-ui;letter-spacing:.08em;text-shadow:0 1px 2px #000;color:#c1cbd6}
+#smallKeys button:before{display:block;content:"";width:84%;height:40%;max-height:27px;background:#515e71;border-radius:99px;box-shadow:inset 0 1px #fff3,0 4px #202837,0 2px 0 4px #090e16}
+#smallKeys button.held:before{transform:translateY(3px);background:var(--green);box-shadow:0 0 0 3px #111722}
+#smallKeys button.held{color:var(--green)}
+#deck:not(.online){opacity:.5}
+#gameHint{position:absolute;z-index:2;left:50%;bottom:max(9px,env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:3px 8px;border-radius:7px;background:#12151fc9;color:#eff2f4;pointer-events:none}
+#shoulders{display:none}
+#pad[data-theme="nes"]{background:linear-gradient(164deg,#41444d 0,#262932 47%,#23252d 48%,#151820 100%)}
+#pad[data-theme="nes"] #dpad .control,#pad[data-theme="nes"] #pivot{background:#353841}
+#pad[data-theme="nes"] #dpad .control.held{background:#f38d83;color:#1c1012}
+#pad[data-theme="nes"] #action #a,#pad[data-theme="nes"] #action #b{color:#fff2f1;background:#ae363e;border-color:#d15b62;box-shadow:0 6px #5e1924,0 8px 0 6px #080c13,0 1px 0 8px #505460,inset 0 3px #ffffff41}
+#pad[data-theme="nes"] #systemName:before,#pad[data-theme="nes"] #systemName:after{background:#f78981}
+#pad[data-theme="fc"]{background:linear-gradient(160deg,#602634,#5a202a 61%,#4c1926);isolation:isolate}
+#pad[data-theme="fc"]::before{content:"";position:absolute;inset:10% 2%;border-radius:7% / 22%;z-index:-1;background:linear-gradient(155deg,#efcc94,#c89962);box-shadow:inset 0 0 0 1px #fae1b9,inset 0 0 0 6px #d6ae79,0 0 0 1px #8b4e52,0 8px 18px #28111a5c;pointer-events:none}
+#pad[data-theme="fc"] #dpad .control,#pad[data-theme="fc"] #pivot{background:#362a32;color:#f5dbc4}
+#pad[data-theme="fc"] #dpad .control.held{background:#7f2437;color:#fff1d0}
+#pad[data-theme="fc"] #dpad:before{background:#76424a50;border-color:#5b28355e}
+#pad[data-theme="fc"] #systemName{color:#482330;text-shadow:0 1px #fff4}
+#pad[data-theme="fc"] #systemName:before,#pad[data-theme="fc"] #systemName:after{background:#793547}
+#pad[data-theme="fc"] #smallKeys button{color:#482330;text-shadow:0 1px #fff4}
+#pad[data-theme="fc"] #smallKeys button:before{background:#75434c;box-shadow:inset 0 1px #fffb,0 4px #562632,0 2px 0 4px #462530}
+#pad[data-theme="fc"] #smallKeys .held:before{background:#9d3445}
+#pad[data-theme="fc"] #action #a,#pad[data-theme="fc"] #action #b{color:#ffe7d9;background:#81273c;border-color:#ac5662;box-shadow:0 6px #481a29,0 8px 0 6px #6d3947,0 1px 0 8px #8a5157,inset 0 3px #ffdaca4d}
+#pad[data-theme="fc"] #action button{top:0}
+#pad[data-theme="fc"] #skin:not([hidden])~#deck #systemName,#pad[data-theme="fc"] #skin:not([hidden])~#deck #smallKeys button{background:#efcc94b0;border-radius:6px}
+#pad[data-theme="gba"]{background:radial-gradient(ellipse at center,#545178 0,#332e54 70%,#282440 100%)}
+#pad[data-theme="gba"] #deck{padding-top:clamp(33px,13vh,80px);padding-bottom:6px;--d:min(27vw,53vh,252px);--d:min(27vw,53dvh,252px);--k:min(13.8vw,29vh,121px);--k:min(13.8vw,29dvh,121px)}
+#pad[data-theme="gba"] #dpad .control,#pad[data-theme="gba"] #pivot{background:#403b5c;color:#e8e0f8}
+#pad[data-theme="gba"] #dpad .control.held{background:#cfc2ff;color:#2a203a}
+#pad[data-theme="gba"] #systemName:before,#pad[data-theme="gba"] #systemName:after{background:#c3b5f4}
+#pad[data-theme="gba"] #smallKeys button:before{background:#735c9d}
+#pad[data-theme="gba"] #smallKeys button.held:before{background:#d9ccff}
+#pad[data-theme="gba"] #smallKeys button.held{color:#e7dcff}
+#pad[data-theme="gba"] #action #a,#pad[data-theme="gba"] #action #b{color:#282441;background:#b9a6e5;border-color:#e2d6fe;box-shadow:0 6px #72618a,0 8px 0 6px #241e3b,0 1px 0 8px #52486f,inset 0 3px #fff7}
+#pad[data-theme="gba"] #shoulders{display:flex;align-items:center;justify-content:space-between;position:absolute;top:clamp(6px,3vh,12px);left:clamp(4px,2vw,28px);right:clamp(4px,2vw,28px);z-index:3;pointer-events:none}
+#shoulders .control{height:clamp(32px,12vh,66px);width:clamp(68px,24vw,255px);border:1px solid #cec8ed79;background:linear-gradient(#8277a6,#50456e);border-radius:26px 10px 9px 10px;pointer-events:auto;color:#f0eaff;font-size:clamp(16px,5vh,25px);font-weight:bold;box-shadow:0 3px #2f2549,inset 0 1px #f1e7fa50}
+#shoulders #shoulderR{border-radius:10px 26px 10px 9px}
+#shoulders .control.held{color:#241d36;background:#cfbbfb;transform:translateY(2px);box-shadow:0 1px #2f2549}
+#pad[data-theme] #action button.held,#pad[data-theme] #action #b.held{transform:translateY(4px);box-shadow:0 1px 0 5px #080c13,0 1px 0 8px #ffffff8a;filter:brightness(1.25)}
+#pad:not([data-active]) #gameHint{display:block}
+#pad[data-active] #gameHint{display:none}
+#pad:has(#netHint:not([hidden])) #gameHint{display:none}
+#netHint{position:absolute;bottom:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:5;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);font-size:13px;padding:8px 10px;border-radius:8px;background:#11151d;color:#ffc89d;display:flex;gap:12px;align-items:center;box-shadow:0 5px 14px #0005}
+#retryPad{min-height:32px;font-size:12px;padding:0 9px}
+.status.http:before{background:#ffe1a1;box-shadow:0 0 0 3px #ffe1a125}
+@media(max-width:600px) and (orientation:portrait){.top{flex-wrap:wrap;min-height:0;padding-top:15px;padding-bottom:12px}.tabs{width:100%;order:3}.logo{font-size:19px}.logo svg{width:25px;height:25px}#files{padding-top:15px}.box{padding:16px}.hero .solid{padding:0 13px}}
+@media(max-width:359px) and (orientation:portrait){.hero{align-items:stretch;flex-direction:column}.game{gap:8px}.game .outline{padding:0 9px}#skinRow,#autoRow{padding:12px}}
+@media(orientation:portrait){
+#deck,#gameHint{display:none!important}#rotate{display:block}
+#pad[data-portrait] #rotate{display:none}
+#pad[data-portrait] #deck{display:grid!important;grid-template-columns:53fr 47fr;grid-template-rows:85px 1fr;grid-template-areas:"mid mid" "direction action";--d:min(44vw,27vh,190px);--k:min(17vw,16vh,95px);padding-bottom:14vh}
+#pad[data-portrait][data-theme="gba"] #deck{padding-top:clamp(33px,10vh,56px);--d:min(44vw,26vh,190px);--k:min(17vw,16vh,95px)}
+#pad[data-portrait] #dpad{grid-area:direction}
+#pad[data-portrait] #action{grid-area:action;gap:min(3vw,13px)}
+#pad[data-portrait] #mid{grid-area:mid;gap:5px;padding-top:7px}
+#pad[data-portrait] #smallKeys button{height:46px}
+#pad[data-portrait] #smallKeys{max-width:160px}
+#pad[data-portrait] #shoulders{left:2px;right:2px}
+#pad[data-portrait] #deck[data-tools]{padding-top:47px;padding-bottom:min(8vh,42px)}
+#pad[data-portrait][data-theme="gba"] #deck[data-tools]{--tools-top:calc(clamp(6px,3vh,12px) + clamp(32px,12vh,66px) + 7px);padding-top:calc(var(--tools-top) + 42px);padding-bottom:min(7vh,38px)}
+#pad[data-portrait][data-theme="gba"] #stateTools{top:var(--tools-top)}
+}
+@media(orientation:landscape){.top{min-height:57px;gap:8px}.tabs{padding:2px}.logo{font-size:18px}.logo svg{width:24px;height:24px}#files{padding-top:14px}.playing .tabs button{min-height:34px}.playing .status{margin-left:auto}.playing .top{gap:15px}}
+@media(orientation:landscape) and (max-width:650px){.logo span{display:none}.tabs button{padding:0 12px}.playing .top{gap:9px}#deck{--d:min(29vw,56vh);--k:min(13.5vw,30vh)}#dpad #up{border-radius:10px 10px 0 0}#dpad #down{border-radius:0 0 10px 10px}}
+@media(orientation:landscape) and (max-height:300px){.top{min-height:45px}.tabs button{min-height:31px}#deck{--d:min(28vw,57vh)}}
+@media(orientation:landscape) and (max-height:330px){
+#pad[data-theme="gba"] #deck{--d:min(28vw,48vh);--d:min(28vw,48dvh);--k:min(13.8vw,28vh);--k:min(13.8vw,28dvh);padding-top:clamp(35px,15vh,47px)}
+#gameHint{font-size:11px;padding:1px 4px;bottom:5px}
+#stateTools{top:5px}
+#stateTools button{min-height:32px;padding:0 7px;font-size:12px}
+}
+
+header{position:relative;z-index:7}
+#localePicker{position:relative;flex:none;margin-left:auto}
+.playing #localePicker{margin-left:0}
+#localeButton{height:40px;min-height:38px;min-width:43px;gap:5px;padding:0 7px;border:1px solid var(--line);font-size:12px;font-weight:750}
+.flag,#localeMenu .flag{width:22px;height:15px;stroke:none;fill:none;border-radius:2px;flex:none;box-shadow:0 0 0 1px #ffffff45}
+#localeMenu{position:absolute;z-index:9;top:calc(100% + 7px);right:0;min-width:180px;max-width:min(88vw,260px);border-radius:12px;padding:5px;background:#1b232e;border:1px solid #465465;box-shadow:0 9px 18px #0009}
+#localeMenu button{width:100%;min-height:35px;padding:0 10px;justify-content:flex-start;gap:10px;font-size:14px}
+#localeMenu button[aria-pressed=true]{background:#304b40;color:#d4f9e1;font-weight:700}
+#localeMenu button:hover{background:#304155}
+@media(max-width:400px) and (orientation:portrait){.playing .logo span{display:none}.playing .top{gap:7px}.playing .status{font-size:12px}.playing #localeButton{padding:0 5px}}
+@media(orientation:portrait){#pad[data-portrait] #stateTools{max-width:calc(100% - 8px)}}
+@media(orientation:landscape) and (max-width:650px){#shoulders .control{width:clamp(64px,22vw,255px)}}
+@media(orientation:landscape) and (max-height:330px){#localeMenu{max-height:calc(100vh - 61px);max-height:calc(100dvh - 61px);overflow:auto}}
+
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="flag-auto" viewBox="0 0 32 22"><rect width="32" height="22" rx="3" fill="#263444"/><g fill="none" stroke="#d4e2f1" stroke-width="1.2"><circle cx="16" cy="11" r="8"/><ellipse cx="16" cy="11" rx="3.8" ry="8"/><path d="M8 11h16M9.2 7h13.6m-13.6 8h13.6"/></g></symbol>
+ <symbol id="flag-en" viewBox="0 0 32 22"><path fill="#22416a" d="M0 0h32v22H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 32 22m0-22L0 22"/><path stroke="#e8434b" stroke-width="2" d="m0 0 32 22m0-22L0 22"/><path stroke="#fff" stroke-width="7" d="M16 0v22M0 11h32"/><path stroke="#e8434b" stroke-width="4" d="M16 0v22M0 11h32"/></symbol>
+ <symbol id="flag-zh-CN" viewBox="0 0 32 22"><path fill="#e63d39" d="M0 0h32v22H0z"/><g fill="#ffdf57"><polygon points="6.000,2.700 6.776,4.932 9.138,4.980 7.255,6.408 7.940,8.670 6.000,7.320 4.060,8.670 4.745,6.408 2.862,4.980 5.224,4.932"/><polygon points="11.000,1.620 11.254,2.351 12.027,2.366 11.411,2.833 11.635,3.574 11.000,3.132 10.365,3.574 10.589,2.833 9.973,2.366 10.746,2.351"/><polygon points="13.400,4.020 13.654,4.751 14.427,4.766 13.811,5.233 14.035,5.974 13.400,5.532 12.765,5.974 12.989,5.233 12.373,4.766 13.146,4.751"/><polygon points="13.400,7.120 13.654,7.851 14.427,7.866 13.811,8.333 14.035,9.074 13.400,8.632 12.765,9.074 12.989,8.333 12.373,7.866 13.146,7.851"/><polygon points="11.000,9.320 11.254,10.051 12.027,10.066 11.411,10.533 11.635,11.274 11.000,10.832 10.365,11.274 10.589,10.533 9.973,10.066 10.746,10.051"/></g></symbol>
+ <symbol id="flag-zh-TW" viewBox="0 0 32 22"><path fill="#e94046" d="M0 0h32v22H0z"/><path fill="#244a95" d="M0 0h16v11H0z"/><polygon points="8.000,0.950 8.802,2.506 10.275,1.560 10.192,3.308 11.940,3.225 10.994,4.698 12.550,5.500 10.994,6.302 11.940,7.775 10.192,7.692 10.275,9.440 8.802,8.494 8.000,10.050 7.198,8.494 5.725,9.440 5.808,7.692 4.060,7.775 5.006,6.302 3.450,5.500 5.006,4.698 4.060,3.225 5.808,3.308 5.725,1.560 7.198,2.506" fill="#f7faff"/><circle cx="8" cy="5.5" r="2.8" fill="#f7faff" stroke="#244a95" stroke-width=".34"/></symbol>
+ <symbol id="flag-ja" viewBox="0 0 32 22"><path fill="#fafaff" d="M0 0h32v22H0z"/><circle cx="16" cy="11" r="5.6" fill="#d4264e"/></symbol>
+ <symbol id="flag-ko" viewBox="0 0 32 22"><path fill="#fafaff" d="M0 0h32v22H0z"/><g transform="rotate(30 16 11)"><path fill="#d83d50" d="M10.6 11a5.4 5.4 0 0 1 10.8 0v1H10.6z"/><path fill="#2852a6" d="M21.4 11a5.4 5.4 0 0 1-10.8 0v-1h10.8z"/><circle cx="13.3" cy="11" r="2.7" fill="#d83d50"/><circle cx="18.7" cy="11" r="2.7" fill="#2852a6"/></g><g fill="none" stroke="#283039" stroke-width=".9"><path d="M2.5 5.8l3.6-3.6m-2.1 5 3.6-3.6m-2.1 5 3.6-3.6m13.6-.2 3.6 3.6m-2.1-5 1.5 1.5m1 1 1.2 1.2m-2.1-5 3.6 3.6m-26.2 10 3.6 3.6m-2.1-5 1.5 1.5m1 1 1.1 1.1m-2.1-5 3.6 3.6m14.2.5 1.4-1.4m.9-.8 1.3-1.3m-2 4.9 1.4-1.4m.9-.9 1.3-1.3m-2 4.9 1.4-1.4m.9-.9 1.3-1.3"/></g></symbol>
+ <symbol id="padicon" viewBox="0 0 24 24"><path d="M7 5h10c2 0 3 2 3.5 4l1.3 7.2c.4 2.7-2.6 3.9-4.2 2.1L15.4 16H8.6l-2.2 2.3c-1.6 1.8-4.6.6-4.2-2.1L3.5 9C4 7 5 5 7 5Z"/><path d="M5.7 10.6H10m-2.15-2.15v4.3M15 11.7h.2m2.5-2.5h.2"/></symbol>
+ <symbol id="fileicon" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6ZM3 10h18"/></symbol>
+ <symbol id="cart" viewBox="0 0 24 24"><path d="M5 3h14v15h-2v3H7v-3H5zM8 3v9h8V3M7 16h10M10 19v2m4-2v2"/></symbol>
+ <symbol id="tri" viewBox="0 0 24 24"><path d="M3 17 12 6l9 11Z"/></symbol>
+</svg>
+<header><div class="top wrap">
+ <div class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3h17v3h4v10h-5v3h3v3h3v3h-8v-3h-3v-4H9v7H3V14h5v-4H3zM10 8v5h8V8Z" fill-rule="evenodd"/></svg><span>Retro<b>LAN</b></span></div>
+ <nav class="tabs" id="tabs" hidden>
+  <button id="fileTab" aria-pressed="true"><svg><use href="#fileicon"/></svg><span data-i="files">Files</span></button>
+  <button id="padTab" aria-pressed="false"><svg><use href="#padicon"/></svg><span data-i="pad">Controller</span></button>
+ </nav>
+ <span class="status" id="status" role="status" data-i="connecting">Connecting</span>
+ <button id="full" aria-label="Toggle fullscreen" data-i-aria-label="fullscreen" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+ <div id="localePicker">
+  <button type="button" id="localeButton" aria-expanded="false" aria-controls="localeMenu" aria-label="Language" data-i-aria-label="language"><svg class="flag" aria-hidden="true"><use id="localeFlag" href="#flag-en"/></svg><span id="localeCode">EN</span></button>
+  <div id="localeMenu" role="group" aria-label="Language" data-i-aria-label="language" hidden>
+  <button type="button" data-lang="auto" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#flag-auto"/></svg><span data-i="systemLanguage">Follow system</span></button>
+  <button type="button" data-lang="en" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#flag-en"/></svg>English</button>
+  <button type="button" data-lang="zh-CN" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#flag-zh-CN"/></svg>简体中文</button>
+  <button type="button" data-lang="zh-TW" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#flag-zh-TW"/></svg>繁體中文</button>
+  <button type="button" data-lang="ja" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#flag-ja"/></svg>日本語</button>
+  <button type="button" data-lang="ko" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#flag-ko"/></svg>한국어</button>
+  </div>
+ </div>
+</div></header>
+<section class="wrap" id="connect">
+ <div class="box"><h1 id="title" data-i="connectingTv">Connecting to the TV</h1><p id="intro" data-i="sameNetwork">Connect your phone and TV box to the same local network.</p>
+ <a id="startHelp" href="" data-i="reload" hidden>Reload page</a>
+ <noscript><p>The TV page opened, but controller and upload features need JavaScript. Enable it in Safari or Chrome and scan the QR code again. Avoid in-app browsers.</p></noscript>
+ <form id="pairForm" hidden><input type="text" id="pairCode" maxlength="32" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Pairing code" data-i-placeholder="pairCode" aria-label="Pairing code" data-i-aria-label="pairCode"><button class="solid" type="submit" data-i="pair">Pair</button></form></div>
+</section>
+<main class="wrap" id="files" hidden>
+ <div id="note" hidden role="status"><span id="feedback"></span><button id="dismiss" data-i="dismiss">Close</button></div>
+ <section class="box hero"><div><h1 data-i="import">Import a game</h1><p id="romTypes" data-i="nesMax">NES files, up to 8 MB</p></div>
+  <button class="solid pick" id="rom"><svg viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span data-i="uploadRom">Upload ROM</span></button>
+ </section>
+ <div class="libraryHeading"><h2><span data-i="library">TV game library</span> <span class="count" id="count">0</span></h2><button id="refresh"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></svg><span data-i="refresh">Refresh</span></button></div>
+ <section class="box" id="games"></section>
+ <section class="box" id="autoRow"><div><h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m4 17 4-4 3 3 4-5 5 6"/></svg><span data-i="autoCover">Automatic covers</span></h3><p data-i="autoExplain">Your phone downloads matching covers from Libretro. It does not upload ROMs to Libretro.</p></div><button class="outline" id="autoToggle" aria-pressed="true" data-i="enabled">On</button></section>
+ <section class="box" id="skinRow"><div><h3><svg><use href="#padicon"/></svg><span data-i="padSkin">Controller background</span></h3><p id="skinInfo" data-i="skinExplain">Use a landscape image. Buttons stay in place.</p></div><button class="outline pick" id="chooseSkin" data-i="uploadImage">Upload image</button></section>
+ <p class="tip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></svg><span data-i="fileTip">Covers and backgrounds: PNG or JPG, up to 2 MB and 2048 px on the longest side. Only import files you may use. Use the TV remote to launch games or delete files.</span></p>
+ <input type="file" id="pick" hidden>
+</main>
+<main id="pad" data-theme="nes" hidden>
+ <img id="skin" alt="" hidden>
+ <section id="rotate"><svg viewBox="0 0 48 48"><rect x="10" y="18" width="32" height="19" rx="3"/><path d="M37 26v3M10 38a16 16 0 0 1-4-12M13 7h8v8M6 19A18 18 0 0 1 21 7"/></svg><h2 data-i="landscape">Rotate your phone</h2><p data-i="rotateHint">Start a game with the TV remote, then use your phone to play. Turn off portrait lock if the screen does not rotate.</p><button class="outline" id="portraitPad" data-i="portrait">Use portrait mode instead</button></section>
+ <div id="deck" aria-label="NES virtual gamepad">
+   <div id="stateTools" role="group" aria-label="Quick save, load and rewind" data-i-aria-label="stateTools" hidden>
+    <button type="button" id="quickSave" data-state-action="save" title="Save to this game&#x27;s single quick-save slot" data-i-title="saveTitle" data-i="quickSave">Save</button>
+    <button type="button" id="quickLoad" data-state-action="load" title="Return to this game&#x27;s latest quick save" data-i-title="loadTitle" data-i="quickLoad">Load</button>
+    <button type="button" id="rewind" data-key="512" aria-pressed="false" aria-keyshortcuts="R"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 6v12l-8-6 8-6Zm10 0v12l-8-6 8-6Z"/></svg><span data-i="holdRewind">Hold to rewind</span></button>
+   </div>
+   <div id="shoulders" hidden>
+    <button class="control" id="shoulderL" data-key="1024" aria-label="L shoulder button" data-i-aria-label="shoulderL">L</button>
+    <button class="control" id="shoulderR" data-key="2048" aria-label="R shoulder button" data-i-aria-label="shoulderR">R</button>
+   </div>
+   <div id="dpad">
+    <button class="control" id="up" aria-label="Up" data-i-aria-label="up" data-key="16"><svg><use href="#tri"/></svg></button>
+    <button class="control" id="down" aria-label="Down" data-i-aria-label="down" data-key="32"><svg><use href="#tri"/></svg></button>
+    <button class="control" id="left" aria-label="Left" data-i-aria-label="left" data-key="64"><svg><use href="#tri"/></svg></button>
+    <button class="control" id="right" aria-label="Right" data-i-aria-label="right" data-key="128"><svg><use href="#tri"/></svg></button>
+    <div id="pivot"></div>
+   </div>
+   <div id="mid"><span id="systemName">NES</span><div id="smallKeys">
+    <button class="control" id="select" aria-label="Select" data-i-aria-label="selectKey" data-key="4">SELECT</button>
+    <button class="control" id="start" aria-label="Start" data-i-aria-label="startKey" data-key="8">START</button>
+   </div></div>
+   <div id="action"><button class="control" id="b" data-key="1">B</button><button class="control" id="a" data-key="256">A</button></div>
+ </div>
+ <div id="rewindHint" role="status" hidden data-i="rewindOngoing">Rewinding. Release to play.</div>
+ <div id="stateFeedback" role="status" aria-live="polite" hidden></div>
+ <div id="gameHint" data-i="startGame">Start a game on the TV</div>
+ <div id="netHint" role="status" hidden><span id="netCopy" data-i="connectingPad">Connecting controller…</span><button class="outline" id="retryPad" hidden data-i="reconnect">Reconnect</button></div>
+</main>
+<script>
+/* ES5 bootstrap also provides original-browser help if the main script cannot start. */
+(function () {
+  'use strict';
+  var words = {
+    "pageTitle": ["RetroLAN · TV gamepad", "RetroLAN · 电视游戏手柄", "RetroLAN · 電視遊戲手把", "RetroLAN · テレビ用ゲームパッド", "RetroLAN · TV 게임패드"],
+    "language": ["Language", "语言", "語言", "言語", "언어"],
+    "systemLanguage": ["Follow system", "跟随系统", "跟隨系統", "システムに従う", "시스템 설정 따르기"],
+    "files": ["Files", "文件", "檔案", "ファイル", "파일"],
+    "pad": ["Controller", "手柄", "手把", "コントローラー", "컨트롤러"],
+    "connecting": ["Connecting", "正在连接", "正在連線", "接続中", "연결 중"],
+    "fullscreen": ["Toggle fullscreen", "切换全屏", "切換全螢幕", "全画面切り替え", "전체 화면 전환"],
+    "connectingTv": ["Connecting to the TV", "正在连接电视", "正在連線至電視", "テレビに接続中", "TV에 연결 중"],
+    "sameNetwork": ["Connect your phone and TV box to the same local network.", "请保持手机和电视盒子连接同一个局域网。", "請讓手機與電視盒連上同一個區域網路。", "スマートフォンとテレビボックスを同じローカルネットワークに接続してください。", "휴대폰과 TV 박스를 같은 로컬 네트워크에 연결하세요."],
+    "reload": ["Reload page", "重新加载网页", "重新載入網頁", "ページを再読み込み", "페이지 새로고침"],
+    "pairCode": ["Pairing code", "配对码", "配對碼", "ペアリングコード", "페어링 코드"],
+    "pair": ["Pair", "配对", "配對", "ペアリング", "페어링"],
+    "dismiss": ["Close", "关闭", "關閉", "閉じる", "닫기"],
+    "import": ["Import a game", "导入游戏", "匯入遊戲", "ゲームを取り込む", "게임 가져오기"],
+    "nesMax": ["NES files, up to 8 MB", "NES 文件 · 最大 8 MB", "NES 檔案 · 上限 8 MB", "NES ファイル · 最大 8 MB", "NES 파일 · 최대 8 MB"],
+    "gbaMax": ["NES up to 8 MB · GBA up to 32 MB", "NES 最大 8 MB · GBA 最大 32 MB", "NES 上限 8 MB · GBA 上限 32 MB", "NES 最大 8 MB · GBA 最大 32 MB", "NES 최대 8 MB · GBA 최대 32 MB"],
+    "uploadRom": ["Upload ROM", "上传 ROM", "上傳 ROM", "ROM をアップロード", "ROM 업로드"],
+    "library": ["TV game library", "电视游戏库", "電視遊戲庫", "テレビのゲーム一覧", "TV 게임 목록"],
+    "refresh": ["Refresh", "刷新", "重新整理", "更新", "새로고침"],
+    "autoCover": ["Automatic covers", "自动封面", "自動封面", "カバー画像の自動取得", "커버 자동 다운로드"],
+    "autoExplain": ["Your phone downloads matching covers from Libretro. It does not upload ROMs to Libretro.", "手机可从 Libretro 下载匹配到的封面，不上传 ROM。", "手機可從 Libretro 下載相符的封面，不會將 ROM 上傳到 Libretro。", "Libretro から一致するカバー画像を取得します。ROM は Libretro へ送信しません。", "휴대폰이 Libretro에서 일치하는 커버를 내려받습니다. ROM은 Libretro에 전송하지 않습니다."],
+    "enabled": ["On", "已开启", "已開啟", "オン", "켜짐"],
+    "disabled": ["Off", "已关闭", "已關閉", "オフ", "꺼짐"],
+    "padSkin": ["Controller background", "手柄背景", "手把背景", "コントローラーの背景", "컨트롤러 배경"],
+    "skinExplain": ["Use a landscape image. Buttons stay in place.", "横向图片，不改变按键位置", "使用橫向圖片，不會變更按鍵位置", "横長の画像を使います。ボタンの位置は変わりません。", "가로 이미지를 사용하세요. 버튼 위치는 바뀌지 않습니다."],
+    "skinEnabled": ["Custom background on. Buttons stay in place.", "已启用自定义背景，按键不变", "已啟用自訂背景，按鍵位置不變", "カスタム背景を適用しました。ボタンの位置は変わりません。", "사용자 지정 배경이 적용됐습니다. 버튼 위치는 바뀌지 않습니다."],
+    "uploadImage": ["Upload image", "上传图片", "上傳圖片", "画像を送信", "이미지 업로드"],
+    "changeSkin": ["Change background", "换背景", "更換背景", "背景を変更", "배경 변경"],
+    "fileTip": ["Covers and backgrounds: PNG or JPG, up to 2 MB and 2048 px on the longest side. Only import files you may use. Use the TV remote to launch games or delete files.", "封面和背景支持 PNG / JPG，最大 2 MB，长边不超过 2048 像素。仅导入你有权使用的文件。请用电视遥控器选游戏或删除文件。", "封面及背景支援 PNG／JPG，上限 2 MB，長邊不得超過 2048 像素。請只匯入有權使用的檔案，並用電視遙控器選遊戲或刪除檔案。", "カバー画像と背景は PNG または JPG、最大 2 MB、長辺 2048 ピクセル以下です。使用権のあるファイルのみ取り込んでください。ゲームの起動や削除にはテレビのリモコンを使います。", "커버와 배경은 PNG 또는 JPG, 최대 2 MB 및 긴 변 2048픽셀입니다. 사용 권한이 있는 파일만 가져오세요. 게임 실행과 파일 삭제는 TV 리모컨을 사용하세요."],
+    "landscape": ["Rotate your phone", "请将手机横过来", "請將手機轉為橫向", "スマートフォンを横向きに", "휴대폰을 가로로 돌리세요"],
+    "rotateHint": ["Start a game with the TV remote, then use your phone to play. Turn off portrait lock if the screen does not rotate.", "用遥控器在电视上启动游戏，再用手机操作。若未旋转，请关闭竖屏锁定。", "用遙控器在電視上啟動遊戲，再用手機操作。若畫面沒有旋轉，請關閉直向鎖定。", "リモコンでゲームを起動し、スマートフォンで操作します。画面が回転しないときは縦向きロックを解除してください。", "리모컨으로 TV에서 게임을 시작한 뒤 휴대폰으로 조작하세요. 화면이 회전하지 않으면 세로 방향 잠금을 해제하세요."],
+    "portrait": ["Use portrait mode instead", "仍使用竖屏手柄", "改用直向手把", "縦向きで使う", "세로 모드로 사용"],
+    "controllerLabel": ["{platform} virtual gamepad", "{platform} 虚拟手柄", "{platform} 虛擬手把", "{platform} 仮想ゲームパッド", "{platform} 가상 게임패드"],
+    "stateTools": ["Quick save, load and rewind", "快速存档与倒带", "快速存檔、讀檔和倒轉", "クイックセーブ・ロード・巻き戻し", "빠른 저장, 불러오기, 되감기"],
+    "quickSave": ["Save", "快存", "快存", "セーブ", "저장"],
+    "saveTitle": ["Save to this game's single quick-save slot", "保存当前进度到该游戏唯一的快速存档", "將目前進度存入此遊戲的單一快速存檔槽", "このゲームのクイックセーブ枠に現在の状態を保存", "현재 진행 상황을 이 게임의 빠른 저장 슬롯에 저장"],
+    "quickLoad": ["Load", "快读", "快讀", "ロード", "불러오기"],
+    "loadTitle": ["Return to this game's latest quick save", "回到该游戏上次快存的进度", "回到此遊戲上次快速存檔的進度", "このゲームの最後のクイックセーブを読み込む", "이 게임의 마지막 빠른 저장으로 돌아가기"],
+    "holdRewind": ["Hold to rewind", "按住倒带", "按住倒轉", "長押しで巻き戻し", "길게 눌러 되감기"],
+    "shoulderL": ["L shoulder button", "L 肩键", "L 肩鍵", "L ボタン", "L 어깨 버튼"],
+    "shoulderR": ["R shoulder button", "R 肩键", "R 肩鍵", "R ボタン", "R 어깨 버튼"],
+    "up": ["Up", "上", "上", "上", "위"],
+    "down": ["Down", "下", "下", "下", "아래"],
+    "left": ["Left", "左", "左", "左", "왼쪽"],
+    "right": ["Right", "右", "右", "右", "오른쪽"],
+    "selectKey": ["Select", "选择键", "選擇鍵", "セレクト", "선택"],
+    "startKey": ["Start", "开始键", "開始鍵", "スタート", "시작"],
+    "rewindOngoing": ["Rewinding. Release to play.", "倒带中，松手继续", "正在倒轉，放開繼續", "巻き戻し中。離すと再開します。", "되감는 중. 손을 떼면 계속합니다."],
+    "rewindSeconds": ["Rewinding · About {seconds}s left", "倒带中 · 约 {seconds} 秒可回退", "倒轉中 · 約可回退 {seconds} 秒", "巻き戻し中 · 残り約 {seconds} 秒", "되감는 중 · 약 {seconds}초 남음"],
+    "rewindStart": ["Rewinding. Release at the start to play.", "倒带中 · 到达开头后松手继续", "倒轉中 · 到達起點後，放開繼續", "巻き戻し中。先頭に着いたら離すと再開します。", "되감는 중. 시작점에 도달하면 손을 떼세요."],
+    "startGame": ["Start a game on the TV", "请在电视上启动游戏", "請在電視上啟動遊戲", "テレビでゲームを起動してください", "TV에서 게임을 시작하세요"],
+    "connectingPad": ["Connecting controller…", "正在连接手柄…", "正在連線至手把…", "コントローラーに接続中…", "컨트롤러 연결 중…"],
+    "reconnect": ["Reconnect", "重新连接", "重新連線", "再接続", "다시 연결"],
+    "startupTitle": ["Page opened, but the controller could not start", "网页已打开，手柄脚本未启动", "網頁已開啟，但手把程式未啟動", "ページは開きましたが、コントローラーを起動できませんでした", "페이지는 열렸지만 컨트롤러를 시작하지 못했습니다"],
+    "startupHelp": ["Open the full http:// address in Safari or Chrome with JavaScript enabled. If the issue persists, update your browser.", "请在 Safari 或 Chrome 中打开完整的 http:// 网址，并确认已启用 JavaScript。若仍停在这里，请更新浏览器后再试。", "請用 Safari 或 Chrome 開啟完整的 http:// 網址，並確認已啟用 JavaScript。若問題持續，請更新瀏覽器。", "Safari または Chrome で完全な http:// アドレスを開き、JavaScript を有効にしてください。解決しない場合はブラウザを更新してください。", "Safari 또는 Chrome에서 전체 http:// 주소를 열고 JavaScript를 켜세요. 문제가 계속되면 브라우저를 업데이트하세요."],
+    "startupStatus": ["Controller did not start", "脚本未启动", "手把程式未啟動", "起動できませんでした", "컨트롤러 시작 실패"],
+    "connectTv": ["Connect to TV", "连接电视", "連線至電視", "テレビに接続", "TV에 연결"],
+    "pairHelp": ["Open Remote Control on the TV and scan a new QR code, or enter the 32 characters after ?pair= in the TV address.", "请在电视上打开「远程控制」，扫描新的二维码，或输入电视上网址中 ?pair= 后的 32 位配对码。", "請在電視上開啟「遠端控制」並掃描新的 QR 碼，或輸入網址 ?pair= 後的 32 位配對碼。", "テレビでリモート操作を開き、新しい QR コードを読み取るか、テレビに表示されたアドレスの ?pair= に続く 32 文字を入力してください。", "TV에서 원격 제어를 열고 새 QR 코드를 스캔하거나 TV 주소의 ?pair= 뒤 32자 코드를 입력하세요."],
+    "notPaired": ["Not paired", "未配对", "尚未配對", "未ペアリング", "페어링 안 됨"],
+    "pairing": ["Pairing", "正在配对", "正在配對", "ペアリング中", "페어링 중"],
+    "pairIncomplete": ["Pairing did not finish.", "配对未完成", "配對未完成", "ペアリングが完了しませんでした。", "페어링이 완료되지 않았습니다."],
+    "pairInvalid": ["Pairing code is invalid or expired.", "配对码无效或已过期", "配對碼無效或已過期", "ペアリングコードが無効か期限切れです。", "페어링 코드가 유효하지 않거나 만료되었습니다."],
+    "pairExpired": ["Pairing expired. Scan the QR code on the TV again.", "配对已失效，请重新扫描电视上的二维码。", "配對已失效，請重新掃描電視上的 QR 碼。", "ペアリングの期限切れです。テレビの QR コードをもう一度読み取ってください。", "페어링이 만료되었습니다. TV의 QR 코드를 다시 스캔하세요."],
+    "pairFailed": ["{error} {help}", "{error}。{help}", "{error}。{help}", "{error} {help}", "{error} {help}"],
+    "uploadPercent": ["Uploading {percent}%", "正在上传 {percent}%", "正在上傳 {percent}%", "アップロード中 {percent}%", "업로드 중 {percent}%"],
+    "timeout": ["Connection timed out. Check the network and refresh.", "连接超时，请检查网络后刷新", "連線逾時，請檢查網路後重新整理", "接続がタイムアウトしました。ネットワークを確認して更新してください。", "연결 시간이 초과되었습니다. 네트워크를 확인한 뒤 새로고침하세요."],
+    "noConnection": ["Could not reach the TV box. Check the local network.", "连不上盒子，请检查局域网连接", "無法連上電視盒，請檢查區域網路連線", "テレビボックスに接続できません。ローカルネットワークを確認してください。", "TV 박스에 연결할 수 없습니다. 로컬 네트워크를 확인하세요."],
+    "badResponse": ["Could not read the TV response.", "无法识别电视的响应", "無法辨識電視的回應", "テレビからの応答を読み取れませんでした。", "TV 응답을 읽을 수 없습니다."],
+    "exitToUpload": ["Exit the game on the TV before trying again.", "请退出电视上的游戏后重试", "請先結束電視上的遊戲，再試一次", "テレビでゲームを終了してから、もう一度お試しください。", "TV에서 게임을 종료한 뒤 다시 시도하세요."],
+    "tooLarge": ["The file is too large.", "文件太大", "檔案太大", "ファイルが大きすぎます。", "파일이 너무 큽니다."],
+    "badFormat": ["This file format is not supported.", "不支持这种文件格式", "不支援此檔案格式", "このファイル形式には対応していません。", "지원하지 않는 파일 형식입니다."],
+    "lowStorage": ["The TV box is out of storage space.", "盒子存储空间不足", "電視盒儲存空間不足", "テレビボックスの空き容量が足りません。", "TV 박스의 저장 공간이 부족합니다."],
+    "operationFailed": ["Operation failed ({code}).", "操作失败（{code}）", "操作失敗（{code}）", "操作に失敗しました（{code}）。", "작업에 실패했습니다({code})."],
+    "emptyLibrary": ["No games yet", "游戏库还是空的", "遊戲庫目前沒有遊戲", "ゲームはまだありません", "아직 게임이 없습니다"],
+    "emptyTip": ["Upload a game file, then select its cover on the TV to play.", "上传游戏文件后，在电视上选中封面开始游戏。", "上傳遊戲檔案後，在電視上選取封面即可開始遊戲。", "ゲームファイルをアップロードして、テレビでカバーを選んで起動します。", "게임 파일을 올린 뒤 TV에서 커버를 선택해 시작하세요."],
+    "coverPending": ["Finding a cover", "正在匹配封面", "正在比對封面", "カバー画像を照合中", "커버를 찾는 중"],
+    "coverPendingCode": ["Awaiting download · game code match", "待下载 · 游戏代码匹配", "等待下載 · 遊戲代碼相符", "取得待ち · ゲームコード一致", "다운로드 대기 · 게임 코드 일치"],
+    "coverAuto": ["Automatic cover", "自动封面", "自動封面", "自動取得したカバー", "자동 커버"],
+    "coverAutoCode": ["Automatic cover · game code match", "自动封面 · 游戏代码匹配", "自動封面 · 遊戲代碼相符", "自動取得 · ゲームコード一致", "자동 커버 · 게임 코드 일치"],
+    "coverManual": ["Custom cover", "自定义封面", "自訂封面", "カスタムカバー", "사용자 지정 커버"],
+    "coverNone": ["No cover", "暂无封面", "尚無封面", "カバーなし", "커버 없음"],
+    "coverOff": ["Automatic covers are off", "自动封面已关闭", "自動封面已關閉", "カバー画像の自動取得はオフです", "자동 커버가 꺼져 있습니다"],
+    "coverGetting": ["Downloading cover", "正在获取封面", "正在取得封面", "カバー画像を取得中", "커버 다운로드 중"],
+    "coverFailed": ["No cover found; you can upload one", "暂未取得封面，可手传", "尚未取得封面，可手動上傳", "カバーを取得できません。手動でアップロードできます。", "커버를 가져오지 못했습니다. 직접 올릴 수 있습니다."],
+    "coverChange": ["Change cover", "换封面", "更換封面", "カバーを変更", "커버 변경"],
+    "coverUpload": ["Add cover", "传封面", "上傳封面", "カバーを追加", "커버 추가"],
+    "coverButton": ["{action}: {name}", "{action}：{name}", "{action}：{name}", "{action}：{name}", "{action}: {name}"],
+    "badLibrary": ["Could not read the TV game library.", "电视游戏库格式不正确", "無法讀取電視遊戲庫", "テレビのゲーム一覧を読み取れませんでした。", "TV 게임 목록을 읽을 수 없습니다."],
+    "playingGame": ["Game running", "游戏运行中", "遊戲執行中", "ゲーム実行中", "게임 실행 중"],
+    "paired": ["Paired", "已配对", "已配對", "ペアリング済み", "페어링됨"],
+    "uploadWhilePlaying": ["A game is running. Exit with the TV remote before uploading.", "当前正在游戏中。请先用电视遥控器退出游戏再上传。", "遊戲執行中。請先用電視遙控器結束遊戲，再上傳檔案。", "ゲームが実行中です。リモコンで終了してからアップロードしてください。", "게임이 실행 중입니다. TV 리모컨으로 종료한 뒤 업로드하세요."],
+    "connectionIssue": ["Connection issue", "连接异常", "連線異常", "接続エラー", "연결 문제"],
+    "syncing": ["Syncing", "正在同步", "正在同步", "同期中", "동기화 중"],
+    "onlyNes": ["This TV box accepts uncompressed .nes files only.", "此盒子版本仅支持未压缩的 .nes 游戏文件", "此版本僅支援未壓縮的 .nes 檔案", "このバージョンは非圧縮の .nes ファイルのみに対応しています。", "이 버전은 압축하지 않은 .nes 파일만 지원합니다."],
+    "onlyNesGba": ["Use an uncompressed .nes or .gba file.", "仅支持未压缩的 .nes 或 .gba 文件", "僅支援未壓縮的 .nes 或 .gba 檔案", "非圧縮の .nes または .gba ファイルを選んでください。", "압축하지 않은 .nes 또는 .gba 파일을 선택하세요."],
+    "choosePng": ["Choose a PNG or JPG image.", "请选择 PNG 或 JPG 图片", "請選擇 PNG 或 JPG 圖片", "PNG または JPG 画像を選んでください。", "PNG 또는 JPG 이미지를 선택하세요."],
+    "fileSize": ["Choose a non-empty file up to {limit} MB.", "文件不能为空，且不能超过 {limit} MB", "檔案不得為空，且不可超過 {limit} MB", "空でない、{limit} MB 以下のファイルを選んでください。", "비어 있지 않은 {limit} MB 이하 파일을 선택하세요."],
+    "uploading": ["Uploading…", "正在上传…", "正在上傳…", "アップロード中…", "업로드 중…"],
+    "uploadUnconfirmed": ["The TV did not confirm the upload. Refresh to check.", "电视未确认文件，请刷新后查看", "電視未確認檔案，請重新整理後查看", "テレビからファイルの確認がありません。更新して確認してください。", "TV가 업로드를 확인하지 않았습니다. 새로고침하여 확인하세요."],
+    "romUploaded": ["Game uploaded. Start it on your TV, then open Controller.", "游戏已上传。在电视上启动游戏，再切到「手柄」。", "遊戲已上傳。在電視上啟動遊戲，再切換到「手把」。", "ゲームをアップロードしました。テレビで起動してから「コントローラー」を開きます。", "게임이 업로드되었습니다. TV에서 실행한 뒤 ‘컨트롤러’를 여세요."],
+    "coverUpdated": ["Cover updated", "封面已更新", "封面已更新", "カバーを更新しました", "커버를 변경했습니다"],
+    "skinUpdated": ["Background updated. Buttons stay in place.", "手柄背景已更新，按键位置不变", "手把背景已更新，按鍵位置不變", "背景を更新しました。ボタンの位置は変わりません。", "배경을 변경했습니다. 버튼 위치는 바뀌지 않습니다."],
+    "loadingSave": ["Loading quick save…", "正在快读…", "正在快讀…", "クイックロード中…", "빠른 저장을 불러오는 중…"],
+    "saving": ["Saving…", "正在快存…", "正在快存…", "セーブ中…", "저장 중…"],
+    "saveUnconfirmed": ["The TV did not confirm the operation.", "电视未确认这次操作", "電視未確認這次操作", "テレビから操作の確認がありません。", "TV가 작업을 확인하지 않았습니다."],
+    "saveLoaded": ["Quick save loaded", "已读取快存", "已讀取快存", "クイックセーブを読み込みました", "빠른 저장을 불러왔습니다"],
+    "saved": ["Quick save complete · One slot per game", "已快存 · 本游戏唯一的快速存档", "已快存 · 每款遊戲一個存檔槽", "クイックセーブ完了 · 1 ゲームにつき 1 枠", "빠른 저장 완료 · 게임당 슬롯 하나"],
+    "noSave": ["This game has no quick save yet.", "当前游戏还没有快存", "目前遊戲尚無快速存檔", "このゲームにクイックセーブはまだありません。", "이 게임에는 아직 빠른 저장이 없습니다."],
+    "saveUnsupported": ["This game does not support quick saves.", "当前游戏不支持快速存档", "目前遊戲不支援快速存檔", "このゲームはクイックセーブに対応していません。", "이 게임은 빠른 저장을 지원하지 않습니다."],
+    "saveBusy": ["The TV is completing another operation. Try again shortly.", "电视正在处理另一项操作，请稍后再试", "電視正在處理另一項操作，請稍後再試", "テレビが別の操作を処理中です。少し待ってからお試しください。", "TV가 다른 작업을 처리 중입니다. 잠시 후 다시 시도하세요."],
+    "saveClosed": ["The game changed or closed. Try again in the current game.", "游戏已切换或已经关闭，请重新操作", "遊戲已切換或已關閉，請在目前遊戲中重試", "ゲームが切り替わったか終了しました。現在のゲームでもう一度お試しください。", "게임이 바뀌었거나 종료되었습니다. 현재 게임에서 다시 시도하세요."],
+    "saveInvalid": ["This quick save is damaged or not compatible with this version.", "这份快存损坏或不适用于当前版本", "此快速存檔已損毀，或與目前版本不相容", "クイックセーブが破損しているか、現在のバージョンでは使えません。", "빠른 저장이 손상되었거나 현재 버전과 호환되지 않습니다."],
+    "saveFailed": ["The TV could not finish this operation.", "电视未能完成操作", "電視未能完成操作", "テレビで操作を完了できませんでした。", "TV가 작업을 완료하지 못했습니다."],
+    "unfinished": ["Operation incomplete", "操作未完成", "操作未完成", "操作が完了しませんでした", "작업을 완료하지 못했습니다"],
+    "recoverPad": ["Page can reach the TV. Reconnecting the controller…", "网页已连上电视，正在尝试恢复手柄连接…", "網頁已連上電視，正在恢復手把連線…", "テレビに接続できました。コントローラーを再接続中…", "TV에 연결했습니다. 컨트롤러 다시 연결 중…"],
+    "checkLocal": ["Page opened, but the TV box is not reachable. Check Wi-Fi and, on Windows, keep the launcher open.", "网页已打开，但联系不上盒子。请检查同一 Wi-Fi、Windows 的启动窗口是否仍开着。", "網頁可開啟，但無法連上電視盒。請確認 Wi-Fi，並保持 Windows 啟動視窗開啟。", "ページは開きましたが、テレビボックスに接続できません。Wi-Fi を確認し、Windows の起動画面は開いたままにしてください。", "페이지는 열렸지만 TV 박스에 연결할 수 없습니다. Wi-Fi를 확인하고 Windows 시작 창을 열어 두세요."],
+    "httpBackup": ["HTTP fallback", "HTTP 备用", "HTTP 備援", "HTTP 予備接続", "HTTP 대체 연결"],
+    "padBusy": ["Another controller is connected. Close its page and try again.", "有另一个手柄连接，正在等它释放。可关闭其他手柄页后重试。", "有另一個手把連線中，請關閉其他手把頁面後重試。", "別のコントローラーが接続されています。そのページを閉じてからお試しください。", "다른 컨트롤러가 연결되어 있습니다. 해당 페이지를 닫은 뒤 다시 시도하세요."],
+    "backupNotReady": ["The backup controller is not connected yet. Try reconnecting.", "备用手柄暂未接通，可试试重新连接。", "備援手把尚未連線，可試試重新連線。", "予備接続がまだ確立していません。再接続をお試しください。", "대체 연결이 아직 준비되지 않았습니다. 다시 연결해 보세요."],
+    "padConnecting": ["Connecting controller", "手柄连接中", "手把連線中", "コントローラー接続中", "컨트롤러 연결 중"],
+    "checkLauncher": ["Page opened, but the TV box is unreachable. Check Wi-Fi and the Windows launcher.", "网页已打开，但联系不上盒子。请检查 Wi-Fi 和 Windows 启动窗口。", "網頁可開啟，但連不上電視盒。請檢查 Wi-Fi 與 Windows 啟動視窗。", "ページは開きましたが、テレビボックスに接続できません。Wi-Fi と Windows の起動画面を確認してください。", "페이지는 열렸지만 TV 박스에 연결할 수 없습니다. Wi-Fi와 Windows 시작 창을 확인하세요."],
+    "padDropped": ["Controller disconnected. Reconnecting…", "手柄连接中断，正在重连…", "手把連線中斷，正在重新連線…", "コントローラーが切断されました。再接続中…", "컨트롤러 연결이 끊겼습니다. 다시 연결 중…"],
+    "httpConnecting": ["Connecting the HTTP fallback controller…", "正在连接 HTTP 备用手柄…", "正在連線至 HTTP 備援手把…", "HTTP 予備接続を確立中…", "HTTP 대체 컨트롤러 연결 중…"],
+    "reconnecting": ["Reconnecting…", "正在重新连接…", "正在重新連線…", "再接続中…", "다시 연결 중…"],
+    "padOnline": ["Controller online", "手柄在线", "手把已連線", "コントローラー接続済み", "컨트롤러 연결됨"]
+  };
+  var codes = {"en":"EN","zh-CN":"简","zh-TW":"繁","ja":"日","ko":"한"};
+  var languageKeys = ['en','zh-CN','zh-TW','ja','ko'];
+  var storage = 'retro.language';
+  var choice = 'auto', language = 'en', index = 0;
+  var callback = function () {}, onMenuOpen = function () {};
+  var doc = document;
+  var picker = doc.getElementById('localePicker'), button = doc.getElementById('localeButton'), menu = doc.getElementById('localeMenu');
+  var languageButtons = menu.querySelectorAll('[data-lang]');
+  var i;
+  try {
+    var saved = localStorage.getItem(storage);
+    if (languageKeys.indexOf(saved) >= 0) choice = saved;
+  } catch (e) {}
+  function localeOf(value) {
+    var key = String(value || '').toLowerCase().replace(/_/g, '-');
+    var parts = key.split('-'), base = parts[0];
+    if (base === 'zh') {
+      if (parts.indexOf('hant') >= 0) return 'zh-TW';
+      if (parts.indexOf('hans') >= 0) return 'zh-CN';
+      return (parts.indexOf('tw') >= 0 || parts.indexOf('hk') >= 0 || parts.indexOf('mo') >= 0) ? 'zh-TW' : 'zh-CN';
+    }
+    if (base === 'ja' || base === 'ko' || base === 'en') return base;
+    return 'en';
+  }
+  function t(key, params) {
+    if (!Object.prototype.hasOwnProperty.call(words, key)) return key || '';
+    var result = words[key][index] || words[key][0];
+    return params ? result.replace(/{([a-z]+)}/gi, function (match, name) {
+      return Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match;
+    }) : result;
+  }
+  function render() {
+    var tag = ['data-i','data-i-aria-label','data-i-placeholder','data-i-title'];
+    var attr = ['','aria-label','placeholder','title'];
+    var selector = '[' + tag.join('], [' ) + ']';
+    var labels = doc.querySelectorAll(selector);
+    var j,k,label, local;
+    for(j=0;j<labels.length;j++) {
+      label=labels[j];
+      for(k=0;k<tag.length;k++){
+        local=label.getAttribute(tag[k]);
+        if(!local)continue;
+        if(k===0)label.textContent=t(local);
+        else label.setAttribute(attr[k],t(local));
+      }
+    }
+    for(j=0;j<languageButtons.length;j++)
+      languageButtons[j].setAttribute('aria-pressed',String(languageButtons[j].getAttribute('data-lang')===choice));
+    doc.getElementById('localeFlag').setAttribute('href','#flag-'+language);
+    doc.getElementById('localeCode').textContent=codes[language];
+    button.title=t('language');
+  }
+  function update() {
+    var phone = navigator.language || (navigator.languages && navigator.languages[0]);
+    language = choice === 'auto' ? localeOf(phone) : choice;
+    index = languageKeys.indexOf(language);
+    doc.documentElement.lang = language;
+    render();
+    callback();
+  }
+  function close(focus) {
+    menu.hidden=true;button.setAttribute('aria-expanded','false');
+    if(focus)button.focus();
+  }
+  button.onclick = function () {
+    if (!menu.hidden) {close(false);return;}
+    onMenuOpen();
+    menu.hidden=false;button.setAttribute('aria-expanded','true');
+    var selected=menu.querySelector('[aria-pressed=true]');
+    if(selected)selected.focus();
+  };
+  for(i=0;i<languageButtons.length;i++)languageButtons[i].onclick=function(){
+    choice=this.getAttribute('data-lang');
+    try {localStorage.setItem(storage,choice);}catch(e){}
+    update();close(true);
+  };
+  doc.addEventListener('click',function(event){if(!menu.hidden&&!picker.contains(event.target))close(false);});
+  doc.addEventListener('keydown',function(event){if(!menu.hidden&&(event.key==='Escape'||event.keyCode===27)){event.preventDefault();close(true);}});
+  window.addEventListener('languagechange',function(){if(choice==='auto')update();});
+  window.retroLanguage = { t:t, current:function(){return language;}, render:render,
+    onChange:function(listener){callback=listener;}, onOpen:function(listener){onMenuOpen=listener; } };
+  update();
+  window.setTimeout(function () {
+    if (doc.documentElement.getAttribute('data-ready') === '1') return;
+    var title=doc.getElementById('title'), intro=doc.getElementById('intro'), status=doc.getElementById('status');
+    title.setAttribute('data-i','startupTitle');intro.setAttribute('data-i','startupHelp');status.setAttribute('data-i','startupStatus');
+    render();
+    doc.getElementById('startHelp').hidden=false;
+  },2500);
+}());
+</script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const i18n=window.retroLanguage, tr=i18n.t;
+const message=(key,values)=>({key,values});
+function word(value){
+  if(!value)return '';
+  if(typeof value==='string')return tr(value);
+  const values={};
+  if(value.values)Object.keys(value.values).forEach(k=>{
+    const v=value.values[k];
+    values[k]=v&&typeof v==='object'?word(v):v;
+  });
+  return tr(value.key,values);
+}
+function err(key,values){
+  const ui=message(key,values), e=Error(word(ui));
+  e.ui=ui;return e;
+}
+let statusWord='connecting', noteWord='', netWord='connectingPad', stateWord='';
+let pairTitle='connectingTv', pairIntro='sameNetwork';
+function pairCopy(title,intro) {
+  pairTitle=title;pairIntro=intro;
+  $('title').textContent=word(pairTitle);$('intro').textContent=word(pairIntro);
+}
+const storageKey='retro.session';
+let token='', playing=false, uploading=false, hasSkin=false, generation=0, drawingKey=0;
+let supportedGba=false, activePlatform=null, activeRegion=null, activeGameId=null, activeGameEpoch=null, platformRevision=0;
+let stateSupported=false, hasQuickSave=false, rewindSeconds=null, stateRevision=0, stateAction=null, feedbackTimer=0;
+const REWIND=512;
+const owns=(data,field)=>Object.prototype.hasOwnProperty.call(data,field);
+const currentGameId=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value)?value:null;
+const asEpoch=value=>Number.isSafeInteger(value)&&value>=0?value:null;
+function setQuickState(data,revision=stateRevision){
+  if(revision!==stateRevision)return;
+  if(typeof data.stateSupported==='boolean')stateSupported=data.stateSupported;
+  if(typeof data.hasQuickSave==='boolean')hasQuickSave=data.hasQuickSave;
+  if(Number.isFinite(data.rewindSeconds))rewindSeconds=Math.max(0,Math.floor(data.rewindSeconds));
+  if(!stateSupported||!activePlatform) {
+    hasQuickSave=false;
+    clearRewind();
+  }
+  drawStateTools();
+}
+function drawStateTools(){
+  const visible=!!(activePlatform&&stateSupported), disabled=!visible||!ready()||!!stateAction;
+  if($('stateTools').hidden===visible){
+    bounds=null;
+    $('stateTools').hidden=!visible;
+    if(visible)deck.setAttribute('data-tools','1');
+    else deck.removeAttribute('data-tools');
+  }
+  const rewinding=visible&&!!(mask&REWIND);
+  const enable=(id,off)=>{if($(id).disabled!==off)$(id).disabled=off;};
+  enable('quickSave',disabled||rewinding);
+  enable('quickLoad',disabled||!hasQuickSave||rewinding);
+  const loadTitle=tr(hasQuickSave?'loadTitle':'noSave');
+  if($('quickLoad').title!==loadTitle)$('quickLoad').title=loadTitle;
+  enable('rewind',disabled);
+  if($('rewindHint').hidden===rewinding)$('rewindHint').hidden=!rewinding;
+  const copy=rewindSeconds===null?tr('rewindOngoing'):rewindSeconds>0?tr('rewindSeconds',{seconds:rewindSeconds}):tr('rewindStart');
+  if($('rewindHint').textContent!==copy)$('rewindHint').textContent=copy;
+}
+function stateFeedback(message='',bad=false){
+  clearTimeout(feedbackTimer);
+  const tooltip=$('stateFeedback');
+  tooltip.className=bad?'error':'';
+  stateWord=message;tooltip.textContent=word(message);
+  tooltip.hidden=!message;
+  if(message)feedbackTimer=setTimeout(()=>{tooltip.hidden=true;},bad?3600:2400);
+}
+let coverPoll=0, gameSignature='', knownGames=[], tvPlaying=false, coverProbeCount=0;
+let autoEnabled=true, autoJob=null;
+try {autoEnabled=localStorage.getItem('retro.autoCover')!=='0';}catch(_){}
+const coverAttempts=new Map();
+const COVER_TIMEOUT=8500, COVER_BYTES=2*1024*1024, PROBE_MAX=20;
+function autoToggleLabel(){
+  $('autoToggle').setAttribute('aria-pressed',String(autoEnabled));
+  $('autoToggle').textContent=tr(autoEnabled?'enabled':'disabled');
+}
+autoToggleLabel();
+$('autoToggle').onclick=()=>{
+  autoEnabled=!autoEnabled;
+  try {localStorage.setItem('retro.autoCover',autoEnabled?'1':'0');}catch(_){}
+  if(!autoEnabled)pauseAuto();
+  else {coverAttempts.clear();coverProbeCount=0;refresh(true);}
+  autoToggleLabel();
+  if(!playing&&token)renderGames(knownGames);
+};
+function applyCapabilities(data) {
+  if (!Array.isArray(data.supportedPlatforms)) return;
+  supportedGba=data.supportedPlatforms.includes('gba');
+  $('romTypes').textContent=tr(supportedGba?'gbaMax':'nesMax');
+}
+function themeFor(platform,region) {
+  return platform==='gba'?'gba':platform==='nes'&&region==='jp'?'fc':'nes';
+}
+function applyGame(platform,region,identity,epoch) {
+  // Fields are optional on the initial NES firmware and on legacy responses.
+  if (platform!==null&&platform!=='nes'&&platform!=='gba') return false;
+  const p=platform==='gba'||platform==='nes'?platform:null;
+  const r=typeof region==='string'?region.toLowerCase():null;
+  const id=identity!==undefined?currentGameId(identity):p===activePlatform?activeGameId:null;
+  const launch=epoch!==undefined?asEpoch(epoch):p===activePlatform&&id===activeGameId?activeGameEpoch:null;
+  if (p===activePlatform && r===activeRegion && id===activeGameId && launch===activeGameEpoch) return false;
+  stateSupported=false;hasQuickSave=false;rewindSeconds=null;stateAction=null;stateRevision++;stateFeedback();
+  // A prior game's queued fallback masks must not survive a launch boundary.
+  if(transport==='http'){
+    httpQueue.length=0;
+    if(!mask&&httpReady)sendHttp(0,true);
+  }
+  release();
+  activePlatform=p;activeRegion=r;activeGameId=id;activeGameEpoch=launch;platformRevision++;
+  const theme=themeFor(p,r);
+  $('pad').dataset.theme=theme;
+  if(p)$('pad').setAttribute('data-active',p);
+  else $('pad').removeAttribute('data-active');
+  $('shoulders').hidden=theme!=='gba';
+  const label=theme.toUpperCase();
+  $('systemName').textContent=label;
+  $('deck').setAttribute('aria-label',tr('controllerLabel',{platform:label}));
+  bounds=null;
+  drawStateTools();
+  return true;
+}
+function updateGameStatus(data,isWebSocket,revision){
+  const receivedEpoch=asEpoch(data.gameEpoch);
+  if(receivedEpoch!==null&&activeGameEpoch!==null&&receivedEpoch<activeGameEpoch)return;
+  const platformKey=isWebSocket?'platform':'activePlatform';
+  const regionKey=isWebSocket?'region':'activeRegion';
+  const changed=owns(data,platformKey)&&applyGame(data[platformKey],data[regionKey],data.activeGameId,data.gameEpoch);
+  setQuickState(data,changed?stateRevision:revision);
+}
+function clearCoverPoll(){clearTimeout(coverPoll);coverPoll=0;}
+try { token=sessionStorage.getItem(storageKey)||''; } catch (_) {}
+function status(text,style) {
+  statusWord=text;$('status').textContent=word(text);
+  $('status').className='status '+(style||'');
+}
+function note(msg,bad=false) {
+  $('note').hidden=!msg;
+  $('note').className=bad?'error':'';
+  noteWord=msg;$('feedback').textContent=word(msg);
+  $('dismiss').hidden=uploading;
+}
+$('dismiss').onclick=()=>note('');
+function remember(value) {
+  token=value;
+  try { if(value) sessionStorage.setItem(storageKey,value); else sessionStorage.removeItem(storageKey); } catch (_) {}
+}
+// Do not keep an expired, one-time code in the address bar or history.
+function needPair(text) {
+  generation++;
+  clearCoverPoll();pauseAuto();gameSignature='';knownGames=[];coverAttempts.clear();hasSkin=false;tvPlaying=false;
+  applyCapabilities({supportedPlatforms:['nes']});
+  applyGame(null,null,null,null);
+  remember('');
+  playing=false;
+  leavePad();
+  $('games').textContent='';
+  $('skin').removeAttribute('src');
+  $('tabs').hidden=$('files').hidden=$('pad').hidden=$('full').hidden=true;
+  $('connect').hidden=$('pairForm').hidden=false;
+  pairCopy('connectTv',text||'pairHelp');
+  status('notPaired','error');
+}
+async function pair(code) {
+  if(!code || !/^[0-9a-f]{1,128}$/i.test(code)) {needPair('pairHelp');return;}
+  $('pairForm').hidden=true;
+  pairCopy('pairing','sameNetwork');
+  status('pairing');
+  try {
+    const data=await request('/pair',code);
+    if (!data.token || typeof data.token!=='string') throw err('pairIncomplete');
+    remember(data.token);
+    $('pairCode').value='';
+    showFiles();
+  } catch(e) {needPair(message('pairFailed',{error:e.ui||e.message,help:message('pairHelp')}));}
+}
+$('pairForm').onsubmit=ev=>{ev.preventDefault();pair($('pairCode').value.trim().toLowerCase());};
+function request(path,body=null,expectedGame=null,expectedEpoch=null) {
+  return new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();
+    const isFile=body instanceof Blob;
+    const isAuto=path.startsWith('/upload?kind=autocover&');
+    const was=token;
+    xhr.open(body===null?'GET':'POST',path,true);
+    xhr.timeout=isAuto?12000:isFile?150000:path==='/games?status=1'?4200:path==='/pad-state'?1500:path==='/game-action'?6500:9000;
+    xhr.setRequestHeader('X-Retro-Language',i18n.current());
+    if(path!=='/pair')xhr.setRequestHeader('Authorization','Bearer '+was);
+    if(path==='/game-action'&&expectedGame)xhr.setRequestHeader('X-Retro-Game',expectedGame);
+    if(path==='/game-action'&&expectedEpoch!==null)xhr.setRequestHeader('X-Retro-Epoch',String(expectedEpoch));
+    if(body!==null)xhr.setRequestHeader('Content-Type',isFile?'application/octet-stream':'text/plain;charset=UTF-8');
+    if(isFile&&!isAuto)xhr.upload.onprogress=e=>{if(e.lengthComputable)note(message('uploadPercent',{percent:Math.round(100*e.loaded/e.total)}));};
+    xhr.ontimeout=()=>reject(err('timeout'));
+    xhr.onerror=()=>reject(err('noConnection'));
+    xhr.onload=()=>{
+      let data={};
+      if (path==='/pad-state'&&xhr.status===204) {resolve({ok:true});return;}
+      try {data=JSON.parse(xhr.responseText)||{};} catch(_){if(xhr.status>=200&&xhr.status<300){reject(err('badResponse'));return;}}
+      if(xhr.status===401||xhr.status===403) {
+        if(path!=='/pair'&&token===was)needPair('pairExpired');
+        reject(err('pairInvalid'));return;
+      }
+      if(xhr.status<200||xhr.status>=300||data.ok===false){
+        const map={409:'exitToUpload',413:'tooLarge',415:'badFormat',507:'lowStorage'};
+        const safeMessage=typeof data.error==='string'?data.error:typeof data.message==='string'?data.message:'';
+        const error=safeMessage?Error(safeMessage):err(map[xhr.status]||'operationFailed',{code:xhr.status});
+        error.status=xhr.status;error.result=data.result;reject(error);return;
+      }
+      resolve(data);
+    };
+    xhr.send(body);
+  });
+}
+function mediaUrl(path,revision=drawingKey) {return path+(path.includes('?')?'&':'?')+'token='+encodeURIComponent(token)+'&v='+encodeURIComponent(revision);}
+function renderGames(list) {
+  const el=$('games');
+  el.textContent='';$('count').textContent=list.length;
+  if(!list.length){
+    el.innerHTML='<div class="empty"><svg><use href="#cart"/></svg><h3></h3><p></p></div>';
+    el.querySelector('h3').textContent=tr('emptyLibrary');
+    el.querySelector('p').textContent=tr('emptyTip');
+  }
+  for(const g of list) {
+    const row=document.createElement('div');
+    row.className='game';
+    row.innerHTML='<div class="thumb"><svg><use href="#cart"/></svg></div><h3></h3><button class="outline pick"></button>';
+    const name=row.querySelector('h3'),button=row.querySelector('button');
+    name.textContent=g.name;
+    const system=document.createElement('span');
+    const label=themeFor(g.platform,g.region).toUpperCase();
+    const coverStatus={pending:g.coverMatch==='code'?'coverPendingCode':'coverPending',auto:g.coverMatch==='code'?'coverAutoCode':'coverAuto',manual:'coverManual',none:'coverNone'};
+    const autoState=coverAttempts.get(coverKey(g));
+    let copy=Object.prototype.hasOwnProperty.call(coverStatus,g.coverState)?coverStatus[g.coverState]:'';
+    if(g.coverState==='pending'&&!autoEnabled)copy='coverOff';
+    else if(g.coverState==='pending'&&autoState&&autoState.state==='working')copy='coverGetting';
+    else if(g.coverState==='pending'&&autoState&&autoState.state==='failed')copy='coverFailed';
+    system.className='system';system.textContent=label+(copy?' · '+tr(copy):'');name.appendChild(system);
+    if(g.cover) {
+      const img=new Image();img.alt='';img.loading='lazy';
+      const thumb=row.firstChild;
+      img.onerror=()=>{img.remove();thumb.firstChild.style.display='';};
+      thumb.firstChild.style.display='none';thumb.appendChild(img);
+      img.src=mediaUrl('/cover?id='+encodeURIComponent(g.id),g.coverRevision||drawingKey);
+    }
+    button.textContent=tr(g.cover?'coverChange':'coverUpload');
+    button.setAttribute('aria-label',tr('coverButton',{action:button.textContent,name:g.name}));
+    button.onclick=()=>pickFile('cover',g.id); button.disabled=uploading;
+    el.appendChild(row);
+  }
+}
+async function refresh(silent=false) {
+  clearCoverPoll();
+  const my=++generation;
+  if(!silent)$('refresh').disabled=true;
+  let poll=false;
+  try {
+    const data=await request('/games');
+    if(my!==generation||playing)return;
+    if(!Array.isArray(data.games))throw err('badLibrary');
+    applyCapabilities(data);
+    updateGameStatus(data,false,stateRevision);
+    tvPlaying=data.playing===true;
+    knownGames=data.games;
+    status(tvPlaying?'playingGame':'paired','ready');
+    const signature=JSON.stringify(data.games);
+    if(!silent||signature!==gameSignature) {
+      gameSignature=signature;
+      drawingKey=Date.now();
+      renderGames(data.games);
+    }
+    if(tvPlaying&&!silent&&!uploading)note('uploadWhilePlaying');
+    poll=autoEnabled&&knownGames.some(g=>{
+      if(g.coverState!=='pending')return false;
+      const a=coverAttempts.get(coverKey(g));
+      return !a||a.state==='working'||a.state==='retry';
+    });
+    hasSkin=!!data.skin;
+    $('skinInfo').textContent=tr(hasSkin?'skinEnabled':'skinExplain');
+    $('chooseSkin').textContent=tr(hasSkin?'changeSkin':'uploadImage');
+  } catch(e) {if(my===generation&&token&&!playing){status('connectionIssue','error');if(!silent)note(e.ui||e.message,true);}}
+  finally {
+    if(my===generation) {
+      $('refresh').disabled=uploading;
+      if(poll&&!playing&&token&&!document.hidden&&coverProbeCount<PROBE_MAX) {
+        coverProbeCount++;
+        coverPoll=setTimeout(()=>refresh(true),tvPlaying?4000:2400);
+      }
+      maybeAuto();
+    }
+  }
+}
+// The remote origin receives only a GET for an already matched public image.
+// The ROM, local game id, session token and local page stay on the LAN.
+function coverAddress(raw) {
+  if(typeof raw!=='string'||raw.length>1024)return null;
+  try {
+    const u=new URL(raw);
+    if(u.origin!=='https://raw.githubusercontent.com'||u.username||u.password||u.search||u.hash)return null;
+    const parts=u.pathname.split('/');
+    if(parts.length!==6||parts[1]!=='libretro-thumbnails'||parts[3]!=='master'||parts[4]!=='Named_Boxarts')return null;
+    const repo=decodeURIComponent(parts[2]), filename=decodeURIComponent(parts[5]);
+    if(!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(repo)||!filename.endsWith('.png')||/[\/\\\x00-\x1f]/.test(filename))return null;
+    return u.href;
+  }catch(_){return null;}
+}
+function coverKey(g) {
+  // Fixed-size SHA-256 identifiers only. Never include this key in the fetch URL.
+  if(!g||typeof g.id!=='string'||!/^[a-f0-9]{64}$/.test(g.id))return '';
+  const url=coverAddress(g.autoCoverUrl);
+  return url?g.id+' '+url:'';
+}
+function pauseAuto(){
+  if(autoJob&&!autoJob.pushing){
+    autoJob.paused=true;
+    autoJob.controller.abort();
+  }
+}
+async function getCover(url,signal) {
+  const answer=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal});
+  if(!answer.ok)throw Error('cover unavailable');
+  const mime=(answer.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase();
+  const size=Number(answer.headers.get('Content-Length'));
+  if(size>COVER_BYTES||(mime!=='image/png'&&mime!=='application/octet-stream'))throw Error('cover metadata');
+  let bytes=0, chunks=[];
+  if(answer.body&&answer.body.getReader) {
+    const reader=answer.body.getReader();
+    try {
+      while(true) {
+        const part=await reader.read();
+        if(part.done)break;
+        bytes+=part.value.byteLength;
+        if(bytes>COVER_BYTES){await reader.cancel();throw Error('cover too large');}
+        chunks.push(part.value);
+      }
+    } finally {reader.releaseLock();}
+  } else {
+    if(!size)throw Error('unknown image length');
+    const buffer=await answer.arrayBuffer();
+    bytes=buffer.byteLength;chunks=[buffer];
+  }
+  if(bytes<33||bytes>COVER_BYTES)throw Error('cover length');
+  const file=new Blob(chunks,{type:'image/png'});
+  const head=new DataView(await new Response(file.slice(0,24)).arrayBuffer());
+  const w=head.getUint32(16), h=head.getUint32(20);
+  if(head.getUint32(0)!==0x89504e47||head.getUint32(4)!==0x0d0a1a0a||head.getUint32(8)!==13||
+     head.getUint32(12)!==0x49484452||!w||!h||w>2048||h>2048)throw Error('invalid cover png');
+  return file;
+}
+// If the official thumbnail endpoint is unreachable, use only the same path
+// at the pinned CDN host. No cascading URLs, redirects or extra game fields.
+async function coverFromAllowedHosts(canonical,signal) {
+  if(!canonical)throw Error('invalid cover source');
+  const parts=new URL(canonical).pathname.split('/');
+  const mirror='https://cdn.jsdelivr.net/gh/libretro-thumbnails/'+parts[2]+'@master/Named_Boxarts/'+parts[5];
+  for(const source of [canonical,mirror]){
+    if(signal.aborted)break;
+    const bounded=new AbortController(), abort=()=>bounded.abort();
+    signal.addEventListener('abort',abort);
+    const timer=setTimeout(abort,4100);
+    try{return await getCover(source,bounded.signal);}
+    catch(e){if(source===mirror||signal.aborted)throw e;}
+    finally{clearTimeout(timer);signal.removeEventListener('abort',abort);}
+  }
+  throw Error('cover cancelled');
+}
+function mayCover(){
+  return token&&autoEnabled&&!playing&&!tvPlaying&&!uploading&&!document.hidden;
+}
+function maybeAuto(){
+  if(autoJob||!mayCover()||!window.fetch||!window.AbortController)return;
+  const game=knownGames.find(g=>{
+    const k=coverKey(g), a=coverAttempts.get(k);
+    return g.coverState==='pending'&&!g.cover&&k&&(!a||(a.state==='retry'&&Date.now()>=a.after));
+  });
+  if(!game)return;
+  void autoOne(game,coverKey(game));
+}
+async function autoOne(game,key){
+  const previous=coverAttempts.get(key);
+  const job={controller:new AbortController(),paused:false,pushing:false};
+  job.finished=new Promise(resolve=>{job.done=resolve;});
+  autoJob=job;
+  coverAttempts.set(key,{state:'working',tries:((previous&&previous.tries)||0)+1});
+  if(!playing&&token)renderGames(knownGames);
+  const limit=setTimeout(()=>job.controller.abort(),COVER_TIMEOUT);
+  const startedWith=token;
+  let blob=(previous&&previous.blob)||null,refreshAgain=false;
+  try {
+    blob=blob||await coverFromAllowedHosts(coverAddress(game.autoCoverUrl),job.controller.signal);
+    if(!mayCover()||token!==startedWith||job.paused||
+       !knownGames.some(g=>g.id===game.id&&g.coverState==='pending'&&!g.cover)) {
+      job.paused=true;
+      return;
+    }
+    job.pushing=true;
+    const out=await request('/upload?kind=autocover&id='+encodeURIComponent(game.id)+'&name=cover.png',blob);
+    if(out.ok!==true)throw Error('cover not accepted');
+    coverAttempts.set(key,{state:'done'});
+    refreshAgain=true;
+  } catch(e) {
+    if(e.status===409&&(((previous&&previous.tries)||0)<1)&&token===startedWith) {
+      coverAttempts.set(key,{state:'retry',tries:1,after:Date.now()+3600,blob});
+    } else if(!job.paused)coverAttempts.set(key,{state:'failed'});
+  } finally {
+    clearTimeout(limit);
+    if(job.paused&&token===startedWith) {
+      if(previous)coverAttempts.set(key,previous);
+      else coverAttempts.delete(key);
+    }
+    if(autoJob===job)autoJob=null;
+    job.done();
+    if(token===startedWith&&!playing&&token){
+      if(refreshAgain&&!uploading)refresh(true);
+      else {
+        renderGames(knownGames);
+        if(mayCover()&&!job.paused)maybeAuto();
+      }
+    }
+  }
+}
+function showFiles(){
+  if(!token)return;
+  playing=false; leavePad();coverProbeCount=0;
+  $('tabs').hidden=$('files').hidden=false;
+  $('connect').hidden=$('pad').hidden=$('full').hidden=true;
+  $('fileTab').setAttribute('aria-pressed','true');$('padTab').setAttribute('aria-pressed','false');
+  note('');status('syncing'); refresh();
+}
+function showPad(){
+  if(playing||!token||uploading)return;
+  generation++;clearCoverPoll();playing=true;pauseAuto();
+  $('connect').hidden=$('files').hidden=true;
+  $('full').hidden=!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+  $('pad').hidden=false;
+  $('fileTab').setAttribute('aria-pressed','false');$('padTab').setAttribute('aria-pressed','true');
+  document.body.classList.add('playing');window.scrollTo(0,0);
+  $('skin').hidden=true;
+  if(hasSkin){$('skin').onload=()=>{$('skin').hidden=false;};$('skin').src=mediaUrl('/skin');}
+  startPlatformPoll();openSocket();
+}
+$('fileTab').onclick=()=>{ if(playing)showFiles(); };
+$('padTab').onclick=showPad;
+$('refresh').onclick=()=>{note('');coverProbeCount=0;refresh();};
+$('portraitPad').onclick=()=>{
+  release();bounds=null;
+  $('pad').setAttribute('data-portrait','1');
+  if(transport==='none')openSocket();
+};
+$('full').onclick=async()=>{
+  release();
+  try {
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document);
+    }else{
+      const root=document.documentElement, open=root.requestFullscreen||root.webkitRequestFullscreen;
+      if(open)await open.call(root);
+      if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');
+    }
+  }catch(_){} // Manual rotation also works when iPhone fullscreen/orientation lock is unavailable.
+};
+let choice;
+function pickFile(kind,id) {
+  if(uploading||playing||!token)return;
+  choice={kind,id};
+  const field=$('pick');field.value='';
+  field.accept=kind==='rom'?(supportedGba?'.nes,.gba':'.nes'):'.jpg,.jpeg,.png,image/png,image/jpeg';
+  field.click();
+}
+$('rom').onclick=()=>pickFile('rom');
+$('chooseSkin').onclick=()=>pickFile('skin');
+$('pick').onchange=async()=>{
+  const file=$('pick').files[0];
+  if(!file||!choice||uploading||playing||!token)return;
+  const {kind,id}=choice;
+  const rom=kind==='rom',gba=rom&&/\.gba$/i.test(file.name);
+  const limit=rom?(gba?32:8):2;
+  const accepted=rom?(/\.nes$/i.test(file.name)||(supportedGba&&gba)):/\.(png|jpe?g)$/i.test(file.name);
+  if(!accepted){
+    note(rom?(supportedGba?'onlyNesGba':'onlyNes'):'choosePng',true);return;
+  }
+  if(!file.size||file.size>limit*1024*1024){note(message('fileSize',{limit}),true);return;}
+  const path='/upload?kind='+kind+'&name='+encodeURIComponent(file.name)+(kind==='cover'?'&id='+encodeURIComponent(id):'');
+  const waitForAutomatic=(autoJob&&autoJob.pushing)?autoJob.finished:null;
+  uploading=true;clearCoverPoll();pauseAuto();coverProbeCount=0;generation++;
+  $('padTab').disabled=$('refresh').disabled=true;
+  document.querySelectorAll('.pick').forEach(b=>b.disabled=true);
+  note('uploading');
+  try {
+    if(waitForAutomatic)await waitForAutomatic;
+    const data=await request(path,file);
+    if(data.ok!==true)throw err('uploadUnconfirmed');
+    note(rom?'romUploaded':kind==='cover'?'coverUpdated':'skinUpdated');
+    await refresh();
+  } catch(e) {if(token)note(e.ui||e.message,true);}
+  finally {
+    uploading=false;
+    $('padTab').disabled=$('refresh').disabled=$('dismiss').hidden=false;
+    document.querySelectorAll('.pick').forEach(b=>b.disabled=false);
+    $('pick').value='';
+    maybeAuto();
+  }
+};
+async function quickAction(action){
+  const load=action==='load';
+  if(!ready()||!activePlatform||!stateSupported||stateAction||(mask&REWIND)|| (load&&!hasQuickSave))return;
+  const pending={game:activeGameId, epoch:activeGameEpoch, key:token, page:pageGeneration};
+  stateAction=pending;
+  stateRevision++;
+  drawStateTools();stateFeedback(load?'loadingSave':'saving');
+  let ignored=false;
+  try {
+    const data=await request('/game-action',action,pending.game,pending.epoch);
+    if(stateAction!==pending||pending.key!==token||pending.page!==pageGeneration) {ignored=true;return;}
+    if(data.ok!==true||data.result!==(load?'loaded':'saved'))throw err('saveUnconfirmed');
+    stateRevision++;
+    hasQuickSave=typeof data.hasQuickSave==='boolean'?data.hasQuickSave:true;
+    stateFeedback(data.result==='loaded'?'saveLoaded':'saved');
+  }catch(e){
+    if(stateAction!==pending||pending.key!==token||pending.page!==pageGeneration) {ignored=true;return;}
+    stateRevision++;
+    if(e.result==='no_save')hasQuickSave=false;
+    if(e.result==='unsupported')stateSupported=false;
+    const errors={no_save:'noSave',unsupported:'saveUnsupported',busy:'saveBusy',closed:'saveClosed',invalid:'saveInvalid',failed:'saveFailed'};
+    stateFeedback(errors[e.result]||e.ui||e.message||'unfinished',true);
+  }finally{
+    if(stateAction===pending) {
+      stateAction=null;
+      drawStateTools();
+      if(ignored)stateFeedback();
+    }
+  }
+}
+$('quickSave').onclick=()=>quickAction('save');
+$('quickLoad').onclick=()=>quickAction('load');
+// A single open connection, one immediate frame on every change, plus
+// a snapshot every 100 ms. Do not grow a backlog of old inputs.
+const deck=$('deck'), controls=Array.from(deck.querySelectorAll('[data-key]'));
+const pointers=new Map(), keys=new Map();
+let socket=null, retry=0, timer=0, heartbeat=0, statusPoll=0, mask=0, busySince=0;
+let transport='none', httpReady=false, wsFailures=0, httpFailures=0, httpCooldown=0;
+let routeGeneration=0, httpBusy=false, lastHttpMask=null, lastTvSource=null;
+let pageGeneration=0, statusBusy=false;
+const httpQueue=[];
+function stopPlatformPoll() {
+  pageGeneration++;statusBusy=false;clearTimeout(statusPoll);statusPoll=0;
+}
+function startPlatformPoll() {
+  if(playing&&!document.hidden&&!statusPoll&&!statusBusy)void pollPlatform(pageGeneration);
+}
+async function pollPlatform(epoch) {
+  statusBusy=true;statusPoll=0;
+  const revision=platformRevision, quickRevision=stateRevision;
+  try {
+    const data=await request('/games?status=1');
+    if(epoch!==pageGeneration||!playing)return;
+    lastTvSource=true;
+    applyCapabilities(data);
+    if(revision===platformRevision)updateGameStatus(data,false,quickRevision);
+    if(transport==='none')offline('recoverPad',true);
+  }catch(_) {
+    if(epoch===pageGeneration&&!ready()&&playing&&retry>=2) {
+      lastTvSource=false;
+      offline('checkLocal',true);
+    }
+  }finally {
+    if(epoch===pageGeneration){
+      statusBusy=false;
+      if(playing&&!document.hidden)statusPoll=setTimeout(()=>pollPlatform(epoch),3050);
+    }
+  }
+}
+function ready() {
+  return playing&&!document.hidden&&(
+    (transport==='ws'&&socket&&socket.readyState===WebSocket.OPEN)
+    || (transport==='http'&&httpReady)
+  );
+}
+async function pumpHttp() {
+  if(httpBusy||!httpQueue.length)return;
+  const item=httpQueue.shift();
+  if(item.key!==token||(!item.stop&&(item.epoch!==routeGeneration||transport!=='http'))){
+    void pumpHttp();return;
+  }
+  httpBusy=true;
+  const quickRevision=stateRevision;
+  try {
+    const data=await request('/pad-state',String(item.bits));
+    if(!item.stop&&item.epoch===routeGeneration&&transport==='http') {
+      if(data.ok!==true)throw Error('controller not ready');
+      lastTvSource=true;httpReady=true;httpFailures=0;
+      updateGameStatus(data,false,quickRevision);
+      online('httpBackup','http');
+    }
+  }catch(e){
+    if(!item.stop&&item.epoch===routeGeneration&&transport==='http'){
+      lastHttpMask=null;
+      httpReady=false;
+      httpFailures++;
+      // Drop all queued action frames on loss. No old buttons can be replayed after recovery.
+      httpQueue.length=0;
+      release();
+      offline(e.status===409?'padBusy':'backupNotReady',true);
+      if(httpFailures>=3||e.status===404){
+        httpCooldown=Date.now()+12000;
+        disconnect(true);
+      }
+    }
+  }finally{
+    httpBusy=false;
+    if(httpQueue.length)void pumpHttp();
+  }
+}
+function sendHttp(bits,force,stop=false){
+  if(!token)return;
+  if(stop)httpQueue.length=0;
+  else {
+    const tail=httpQueue[httpQueue.length-1];
+    if(tail&&!tail.stop&&tail.bits===bits&&!force)return;
+    if(!force&&(httpBusy||httpQueue.length)&&lastHttpMask===bits)return;
+    if(httpQueue.length>=4){
+      // Preserve the final release while keeping the queue bounded under poor Wi-Fi.
+      const zero=httpQueue.findIndex(i=>i.stop||i.bits===0);
+      if(zero>=0)httpQueue.splice(zero+1);
+      else httpQueue.shift();
+      if(httpQueue.length>=4)httpQueue.length=3;
+    }
+  }
+  lastHttpMask=bits;
+  httpQueue.push({bits,stop,epoch:routeGeneration,key:token});
+  void pumpHttp();
+}
+function send(force=false) {
+  if(transport==='http'){
+    if(httpReady||mask===0)sendHttp(mask,force);
+    return;
+  }
+  if(transport!=='ws'||!socket||socket.readyState!==WebSocket.OPEN)return;
+  if(socket.bufferedAmount>32&&!force){
+    if(!busySince)busySince=Date.now();
+    if(Date.now()-busySince>250){wsFailures++;disconnect(true);}
+    return;
+  }
+  busySince=0;
+  try {socket.send(String(mask));} catch(_){wsFailures++;disconnect(true);}
+}
+function recalc() {
+  let next=0;
+  pointers.forEach(n=>next|=n);keys.forEach(n=>next|=n);
+  if((next&48)===48)next&=~48;
+  if((next&192)===192)next&=~192;
+  if(mask===next)return;
+  if((next&REWIND)&&!(mask&REWIND))stateFeedback();
+  mask=next;
+  send(mask===0);
+  for(const btn of controls)btn.classList.toggle('held',!!(mask & Number(btn.dataset.key)));
+  $('rewind').setAttribute('aria-pressed',String(!!(mask&REWIND)));
+  drawStateTools();
+}
+function clearRewind(){
+  if(!(mask&REWIND))return;
+  pointers.forEach((n,id)=>{if(n===REWIND)pointers.delete(id);});
+  keys.forEach((n,id)=>{if(n===REWIND)keys.delete(id);});
+  recalc();
+}
+function release(){
+  pointers.clear();keys.clear();
+  recalc();
+}
+function offline(msg,reconnect=false) {
+  deck.classList.remove('online');
+  $('netHint').hidden=false;
+  netWord=msg;$('netCopy').textContent=word(msg);
+  $('retryPad').hidden=!reconnect;
+  status('padConnecting');
+  drawStateTools();
+}
+function online(msg,style) {
+  if(!playing||document.hidden)return;
+  deck.classList.add('online');status(msg,style||'ready');
+  $('netHint').hidden=true;
+  drawStateTools();
+}
+function disconnect(reconnect){
+  clearTimeout(timer);clearInterval(heartbeat);busySince=0;
+  const previous=transport,old=socket;socket=null;transport='none';httpReady=false;
+  routeGeneration++;
+  release();
+  if(previous==='http')sendHttp(0,true,true);
+  if(old){
+    old.onopen=old.onclose=old.onmessage=old.onerror=null;
+    try{if(old.readyState===WebSocket.OPEN)old.send('0');old.close();}catch(_){}
+  }
+  if(reconnect&&playing&&!document.hidden&&token){
+    offline(lastTvSource===false?'checkLauncher':'padDropped',retry>=1);
+    const seq=++retry, epoch=routeGeneration;
+    timer=setTimeout(()=>{if(epoch===routeGeneration)attemptTransport();},Math.min(2400,300*Math.pow(2,Math.min(seq-1,4))));
+  }
+}
+function attemptTransport(){
+  if(wsFailures>=2&&Date.now()>=httpCooldown)openHttp();
+  else openSocket();
+}
+function openHttp(){
+  if(!playing||!token||document.hidden||transport!=='none')return;
+  clearTimeout(timer);
+  transport='http';routeGeneration++;httpReady=false;httpFailures=0;lastHttpMask=null;
+  release();
+  offline('httpConnecting',true);
+  sendHttp(0,true);
+  heartbeat=setInterval(()=>{
+    if(transport==='http'&&!document.hidden&&!httpBusy&&!httpQueue.length)sendHttp(mask,!httpReady);
+  },100);
+}
+function openSocket(){
+  if(!playing||!token||document.hidden||transport!=='none')return;
+  clearTimeout(timer);release();
+  transport='ws';const epoch=++routeGeneration;
+  offline(retry?'reconnecting':'connectingPad',retry>=1);
+  try{
+    const ws=new WebSocket((location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/pad?token='+encodeURIComponent(token));
+    socket=ws;
+    let openedAt=0;
+    const failed=()=>{
+      if(socket===ws&&epoch===routeGeneration){
+        if(!openedAt||Date.now()-openedAt<1900)wsFailures++;
+        else wsFailures=1;
+        disconnect(true);
+      }
+    };
+    timer=setTimeout(failed,2300);
+    ws.onopen=()=>{
+      if(socket!==ws)return;
+      openedAt=Date.now();
+      clearTimeout(timer);retry=0;release();send(true);
+      online('padOnline');
+      heartbeat=setInterval(()=>{if(ready())send();},100);
+    };
+    ws.onmessage=e=>{
+      if(socket!==ws||!playing||typeof e.data!=='string'||e.data.length>256)return;
+      try {
+        const data=JSON.parse(e.data);
+        if(data&&typeof data==='object') {
+          if(owns(data,'platform'))platformRevision++;
+          updateGameStatus(data,true,stateRevision);
+        }
+      } catch(_){} // Existing firmware sends no platform envelope.
+    };
+    ws.onclose=ws.onerror=failed;
+  } catch(_){wsFailures++;disconnect(true);}
+}
+$('retryPad').onclick=()=>{
+  disconnect(false);wsFailures=0;httpCooldown=0;retry=0;openSocket();
+};
+function resumeTransport(){
+  if(playing&&!document.hidden){startPlatformPoll();if(transport==='none')attemptTransport();}
+}
+function leavePad(){
+  document.body.classList.remove('playing');
+  stateFeedback();
+  stopPlatformPoll();disconnect(false);retry=0;wsFailures=0;httpCooldown=0;deck.classList.remove('online');
+  const exit=document.exitFullscreen||document.webkitExitFullscreen;
+  if((document.fullscreenElement||document.webkitFullscreenElement)&&exit) {
+    try{const r=exit.call(document);if(r&&r.catch)r.catch(()=>{});}catch(_){}
+  }
+}
+// Relative position, not a single DOM target, determines diagonals and slides.
+let bounds=null;
+function measure(){
+  const ids=['a','b','select','start'];
+  if(activePlatform==='gba')ids.push('shoulderL','shoulderR');
+  bounds={d:$('dpad').getBoundingClientRect(),r:$('rewind').getBoundingClientRect(),buttons:ids.map(id=>({rect:$(id).getBoundingClientRect(),bit:Number($(id).dataset.key)}))};
+}
+function hit(x,y) {
+  if(!bounds)measure();
+  const {d,buttons}=bounds;
+  if(!d.width)return 0;
+  const dx=(x-d.left)/d.width*2-1,dy=(y-d.top)/d.height*2-1;
+  const ax=Math.abs(dx),ay=Math.abs(dy);
+  if(ax<=1.12&&ay<=1.12) {
+    if(ax*ax+ay*ay<.037)return 0;
+    return (ax>=.45*ay?(dx>0?128:64):0)|(ay>=.45*ax?(dy>0?32:16):0);
+  }
+  for(const {rect,bit} of buttons){
+    if(!rect.width||!rect.height)continue;
+    const pad=bit===1||bit===256?6:2;
+    if(x>=rect.left-pad&&x<=rect.right+pad&&y>=rect.top-pad&&y<=rect.bottom+pad)return bit;
+  }
+  return 0;
+}
+function rewindAllowed(){return ready()&&stateSupported&&activePlatform&&!stateAction;}
+function rewindHit(x,y) {
+  if(!rewindAllowed())return false;
+  if(!bounds)measure();
+  const r=bounds.r;
+  return r.width>0&&r.height>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+}
+function updatePointer(id,x,y,start){
+  if(!ready())return;
+  if(start&&rewindHit(x,y))pointers.set(id,REWIND);
+  else if(!start&&pointers.get(id)===REWIND) {
+    if(!rewindHit(x,y))pointers.delete(id);
+  }else pointers.set(id,hit(x,y));
+}
+function touch(id,x,y,start=false) {
+  updatePointer(id,x,y,start);
+  recalc();
+}
+function lift(id){pointers.delete(id);recalc();}
+function quickTarget(target){return target&&target.closest&&target.closest('[data-state-action]');}
+// Prefer iPhone's native touch stream rather than relying on pointer capture in Safari wrappers.
+const useTouch=typeof window.TouchEvent!=='undefined'&&('ontouchstart' in window||navigator.maxTouchPoints>0);
+if(window.PointerEvent){
+  deck.addEventListener('pointerdown',e=>{
+    if(!ready()||quickTarget(e.target)||(useTouch&&e.pointerType==='touch')||(e.pointerType==='mouse'&&e.button!==0))return;
+    e.preventDefault();
+    try{deck.setPointerCapture(e.pointerId);}catch(_){}
+    touch(e.pointerId,e.clientX,e.clientY,true);
+  });
+  deck.addEventListener('pointermove',e=>{if(!(useTouch&&e.pointerType==='touch')&&pointers.has(e.pointerId))touch(e.pointerId,e.clientX,e.clientY);});
+  const endPointer=e=>{if(!(useTouch&&e.pointerType==='touch'))lift(e.pointerId);};
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])
+    deck.addEventListener(type,endPointer);
+  window.addEventListener('pointerup',endPointer);
+}
+if(useTouch||!window.PointerEvent){
+  for(const type of ['touchstart','touchmove','touchend','touchcancel'])deck.addEventListener(type,e=>{
+    // Preserve the browser's normal button activation (and accessibility) for Save/Load.
+    if(quickTarget(e.target))return;
+    if(e.cancelable)e.preventDefault();
+    for(let i=0;i<e.changedTouches.length;i++){
+      const t=e.changedTouches[i], id='touch:'+t.identifier;
+      if(quickTarget(t.target))continue;
+      if(type==='touchstart'||(type==='touchmove'&&pointers.has(id))){
+        updatePointer(id,t.clientX,t.clientY,type==='touchstart');
+      } else if(type==='touchend'||type==='touchcancel')pointers.delete(id);
+    }
+    recalc();
+  },{passive:false});
+}
+const keyboard={ArrowUp:16,ArrowDown:32,ArrowLeft:64,ArrowRight:128,KeyX:256,KeyZ:1,Enter:8,ShiftLeft:4,ShiftRight:4,KeyQ:1024,KeyW:2048,KeyR:REWIND};
+window.addEventListener('keydown',e=>{
+  if(!ready()||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  const focused=document.activeElement;
+  const b=focused===$('rewind')&&(e.code==='Enter'||e.code==='Space')?REWIND:keyboard[e.code];
+  if(!b||(b===REWIND&&!rewindAllowed())||(b>=1024&&activePlatform!=='gba'))return;
+  if(b!==REWIND&&e.code==='Enter'&&focused&&focused.matches('button:not(.control)'))return;
+  e.preventDefault();keys.set(e.code,b);recalc();
+});
+window.addEventListener('keyup',e=>{keys.delete(e.code);recalc();});
+deck.oncontextmenu=e=>e.preventDefault();
+window.addEventListener('blur',release);
+window.addEventListener('resize',()=>{release();bounds=null;});
+window.addEventListener('orientationchange',()=>{release();bounds=null;});
+if(window.ResizeObserver)new ResizeObserver(()=>{bounds=null;}).observe(deck);
+window.addEventListener('offline',()=>disconnect(true));
+window.addEventListener('online',resumeTransport);
+window.addEventListener('focus',resumeTransport);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){disconnect(false);stopPlatformPoll();clearCoverPoll();pauseAuto();}
+  else if(playing)resumeTransport();
+  else if(token&&!uploading)refresh(true);
+});
+window.addEventListener('pagehide',()=>{disconnect(false);stopPlatformPoll();clearCoverPoll();pauseAuto();});
+window.addEventListener('pageshow',resumeTransport);
+function queryValue(name) {
+  const pair=new RegExp('(?:^|[?&])'+name+'=([^&#]*)').exec(location.search);
+  if(!pair)return null;
+  try{return decodeURIComponent(pair[1]);}catch(_){return '';}
+}
+function refreshLanguage(){
+  // Refresh copy without replacing the active WebSocket or changing the core/controller state.
+  pairCopy(pairTitle,pairIntro);
+  $('status').textContent=word(statusWord);
+  $('feedback').textContent=word(noteWord);
+  $('netCopy').textContent=word(netWord);
+  $('stateFeedback').textContent=word(stateWord);
+  applyCapabilities({supportedPlatforms:supportedGba?['nes','gba']:['nes']});
+  autoToggleLabel();
+  $('skinInfo').textContent=tr(hasSkin?'skinEnabled':'skinExplain');
+  $('chooseSkin').textContent=tr(hasSkin?'changeSkin':'uploadImage');
+  $('deck').setAttribute('aria-label',tr('controllerLabel',{platform:themeFor(activePlatform,activeRegion).toUpperCase()}));
+  bounds=null;
+  drawStateTools();
+  if(token&&!playing)renderGames(knownGames);
+}
+i18n.onChange(refreshLanguage);
+i18n.onOpen(release);
+refreshLanguage();
+const pairToken=queryValue('pair');
+document.documentElement.setAttribute('data-ready','1');
+if(pairToken!==null) {
+  try{history.replaceState(null,'',location.pathname);}catch(_){}
+  pair(pairToken);
+} else if(token)showFiles();
+else needPair();
+})();
+</script>
+</body></html>

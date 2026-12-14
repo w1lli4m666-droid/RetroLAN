@@ -10,7 +10,7 @@ Android TV 박스에서 레트로 게임을 즐기고 스마트폰을 무선 게
 
 ## 시작하기
 
-현재 이 저장소에는 문서와 로고 이미지만 있습니다. 테스트 버전이 필요하면 프로젝트 관리자에게 문의하세요.
+[빌드 가이드](docs/BUILDING.md)를 따라 이 저장소에서 APK를 만들 수 있습니다.
 
 1. **Android 4.4(API 19) 이상**을 실행하는 **ARMv7 또는 x86** TV 박스에 APK를 설치합니다. TV 박스와 스마트폰을 신뢰할 수 있는 동일한 홈 네트워크에 연결합니다.
 2. TV 리모컨으로 오른쪽 위의 원격 제어 버튼을 선택하고 확인을 누릅니다. 스마트폰으로 QR 코드를 스캔해 브라우저에서 엽니다. iPhone에서는 Safari를 사용하세요.
@@ -23,8 +23,20 @@ Android TV 박스에서 레트로 게임을 즐기고 스마트폰을 무선 게
 - **빠른 저장:** ROM마다 게임 내 저장과 별개로 빠른 저장 슬롯이 하나씩 있습니다. 다시 저장하면 이전 빠른 저장을 덮어씁니다.
 - **되감기:** 버튼을 길게 누르면 방금 플레이한 화면이 거꾸로 재생됩니다. 버튼을 놓으면 그 지점에서 게임을 이어갑니다. 현재 게임을 실행하는 동안에만 최대 약 10초의 기록이 남으며 게임에 따라 더 짧을 수 있습니다.
 
-## 테스트 환경 및 제한 사항
+## 코드 구성
 
-Windows 테스트 패키지는 Android 4.4.2 x86 에뮬레이터를 사용합니다. 처음 실행하기 전에 Android SDK Command-line Tools를 설치하고 하드웨어 가상화를 활성화하세요. 압축을 모두 풀고 `Start-RetroLAN.cmd`를 실행한 뒤 게임을 하는 동안 시작 창을 열어 두세요. 실제 ARMv7 TV 박스의 성능은 에뮬레이터와 다를 수 있습니다.
+- [`app/src/main/java/`](app/src/main/java/): TV 인터페이스, 게임 라이브러리, 오디오, 저장 상태 및 LAN 서버
+- [`app/src/main/assets/index.html`](app/src/main/assets/index.html): 휴대전화 브라우저 컨트롤러와 ROM 업로드
+- [`app/src/main/cpp/`](app/src/main/cpp/): JNI 브리지와 FCEUmm(NES) 및 mGBA(GBA) 코어
+- [`scripts/`](scripts/): Android APK 및 네이티브 코드 빌드 스크립트
+- [`tests/`](tests/): 호스트 테스트와 자체 제작 진단용 ROM 생성기
+
+Linux x86-64에서 JDK 17, Android API 19, Build-Tools 35.0.0, NDK r25c, ECJ 3.40.0, CMake 3.x로 빌드합니다. 도구 경로는 가이드를 참고하세요.
+
+```bash
+RETROLAN_GBA=1 ./scripts/build-apk.sh
+```
+
+## 테스트 환경 및 제한 사항
 
 사용 권한이 있는 ROM만 이용하세요. 상용 게임 ROM과 BIOS 파일은 포함되어 있지 않습니다. 페어링은 로컬 네트워크에서 HTTP를 사용합니다. 이 서비스를 인터넷에 공개하지 마세요.

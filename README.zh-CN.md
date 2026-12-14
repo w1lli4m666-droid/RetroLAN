@@ -10,7 +10,7 @@
 
 ## 开始游玩
 
-本仓库目前只提供说明文档和图标素材。如需体验，请向维护者索取测试包。
+按[构建指南](docs/BUILDING.md)从本仓库生成 APK。
 
 1. 在运行 **Android 4.4（API 19）或更高版本**的 **ARMv7 或 x86** 电视盒子上安装 APK。让盒子和手机接入同一个可信的家庭局域网。
 2. 用电视遥控器选中右上角的「远程控制」，按确认键。用手机扫码，在浏览器中打开页面。iPhone 推荐使用 Safari。
@@ -23,8 +23,20 @@
 - **快速存档：** 每个 ROM 有一个独立的快存槽，与游戏内存档分开。再次快存会替换上一次的快存。
 - **倒带：** 按住倒带键，画面会逐步倒放；松开后从当前画面继续。仅保留本次游戏最近约 10 秒的记录，部分游戏会更短。
 
-## 测试与限制
+## 代码结构
 
-Windows 测试包使用 Android 4.4.2 x86 模拟器。首次运行前需安装 Android SDK Command-line Tools 并启用硬件虚拟化。完整解压后双击 `Start-RetroLAN.cmd`，游玩期间保持启动窗口开启。模拟器表现不能代表 ARMv7 实体盒子的性能。
+- [`app/src/main/java/`](app/src/main/java/): 电视界面、游戏库、音频、存档与局域网服务
+- [`app/src/main/assets/index.html`](app/src/main/assets/index.html): 手机网页手柄和 ROM 上传
+- [`app/src/main/cpp/`](app/src/main/cpp/): JNI 桥接，以及 FCEUmm（NES）与 mGBA（GBA）核心
+- [`scripts/`](scripts/): Android APK 与原生代码构建脚本
+- [`tests/`](tests/): 主机测试和原创测试 ROM 生成器
+
+在 Linux x86-64 上构建，需要 JDK 17、Android API 19、Build-Tools 35.0.0、NDK r25c、ECJ 3.40.0 和 CMake 3.x。工具路径见指南。
+
+```bash
+RETROLAN_GBA=1 ./scripts/build-apk.sh
+```
+
+## 测试与限制
 
 请仅使用有权游玩的 ROM。项目不附带商业 ROM 或 BIOS 文件。配对使用局域网 HTTP，请勿将服务开放到公网。

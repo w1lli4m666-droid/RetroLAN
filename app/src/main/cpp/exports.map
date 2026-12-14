@@ -1,0 +1,4 @@
+{
+    global: Java_com_retrolan_tv_NesView_*;
+    local: *;
+};
